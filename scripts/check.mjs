@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 // Validate portable resources and explicitly declared cross-source composition.
 export function validateRepository(root) {
@@ -26,6 +27,8 @@ export function validateRepository(root) {
             }
         }
     }
+    const owner = remoteOwner(root);
+    const environment = new RegExp(`(?:~/|/home/|/Users/|(?<![\\w.-])${owner ? owner.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '(?!)'}/[\\w.-]+)`, 'g');
     function inspect(directory, home) {
         for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
             const file = path.join(directory, entry.name);
@@ -40,6 +43,9 @@ export function validateRepository(root) {
                 if (name !== path.basename(home)) failures.push(`${file}: skill identity differs from directory`);
                 if (!match?.[1].match(/^description:\s*\S/m)) failures.push(`${file}: missing description`);
             }
+            body.split(/\r?\n/).forEach((line, index) => {
+                for (const match of line.matchAll(environment)) failures.push(`${file}:${index + 1}: names "${match[0]}"; a skill names no home path or repository of its own system, which the environment's documents and external-dependencies.json hold`);
+            });
             const prose = body.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '').replace(/`[^`\n]*`/g, '');
             for (const link of prose.matchAll(/\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g)) {
                 const target = link[1];
@@ -82,6 +88,13 @@ export const leadWords = [
     // databases and HTTP clients
     'postgres', 'postgresql', 'sqlite', 'curl', 'wget',
 ];
+
+// The repository's GitHub owner names its own system; a skill that names one of its repositories
+// publishes how that system is laid out.
+function remoteOwner(root) {
+    try { return execFileSync('git', ['-C', root, 'remote', 'get-url', 'origin'], { encoding: 'utf8' }).match(/github\.com[:/]([\w.-]+)\//)?.[1] ?? null; }
+    catch { return null; }
+}
 
 const isLead = (name) => name.endsWith('-review');
 
