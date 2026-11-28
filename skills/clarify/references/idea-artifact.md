@@ -52,7 +52,9 @@ is refused and records nothing. The template carries all of them, with the block
 
 Write each open question with at least two options and one marked as recommended, so the user picks
 from concrete candidates and a revision applies the pick. Keep each option's label to 40 characters.
-Draw the options of a question that changes a screen, so the user sees the difference.
+Draw each listed option as an `<svg>` or `<img>` inside its label: the screen, record or behaviour that
+option gives, on the plan's invented values, so the user sees the difference without reading the
+design terms. `check-artifact.mjs` refuses a listed option without a drawing.
 
 Use the user's terms and the invented values the plan states.
 
