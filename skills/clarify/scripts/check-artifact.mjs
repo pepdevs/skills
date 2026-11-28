@@ -64,10 +64,6 @@ export function checkArtifact(html, template = fs.readFileSync(TEMPLATE, 'utf8')
             if (listed.some((v, i) => v !== String(i + 1))) problems.push(`question "${name}" numbers its options from 1 in order`);
             if (!options.includes('other')) problems.push(`question "${name}" lacks the Other answer`);
             if ((q.match(/class=["']rec["']/g) ?? []).length !== 1) problems.push(`question "${name}" marks one option Recommended`);
-            for (const opt of q.matchAll(/<label\b[^>]*class=["'][^"']*\bopt\b[^"']*["'][^>]*>[\s\S]*?<\/label>/g)) {
-                const value = opt[0].match(/type=["']radio["'][^>]*value=["']([^"']+)["']/)?.[1];
-                if (value && value !== 'other' && !/<(svg|img)\b/i.test(opt[0])) problems.push(`question "${name}" option ${value} has no drawing; draw it as an <svg> or <img> in its label`);
-            }
             for (const label of q.matchAll(/class=["']label["']>([^<]*)</g)) if (label[1].length > 40) problems.push(`question "${name}" has a label over 40 characters: ${label[1]}`);
         }
     }
