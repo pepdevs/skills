@@ -59,6 +59,12 @@ Each rule has one home, the file that every agent doing that work reads:
 
 Memory, a scheduled task's prompt and a conversation are no home for a rule.
 
+Place a rule by the action it changes. Name that action first, such as delegating work, merging, or
+wording a sentence, then choose the file an agent reads when it takes that action. The repository
+that holds the global instructions may keep a home map in `data/homes.json`: each file or section,
+and the actions whose rules it owns. Read it, and place the rule in the row that owns its action.
+When no row owns the action, the same proposal adds the row, filed in that repository.
+
 Before you propose, read the file that would own the rule and the files around it:
 
 1. When no file carries the rule, propose the sentence in its home.
