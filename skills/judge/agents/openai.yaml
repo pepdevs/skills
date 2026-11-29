@@ -1,0 +1,4 @@
+interface:
+  display_name: "Judge"
+  short_description: "Settle a disagreement with a blind pick by a fresh agent"
+  default_prompt: "Use $judge to send this disagreement to a fresh agent that picks between the blinded options."
