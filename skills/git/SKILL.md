@@ -1,6 +1,6 @@
 ---
 name: git
-description: 'Git: branches named by commit type, Conventional Commits and one pull request per branch. Use when asked to inspect or stage changes, create branches, commit, push, or open a pull request.'
+description: 'Git: branches named by commit type, Conventional Commits and one pull request per branch. Use when asked to inspect or stage changes, create branches, commit, push, open a pull request, or clean up merged branches.'
 ---
 
 # Git
@@ -21,7 +21,27 @@ overrides any rule here. `writing-style` owns the prose of commit messages and p
    to the user. Merge with a squash merge, `gh pr merge <pr> --squash --delete-branch`, so `main`
    takes one commit per pull request.
 
-State the branch name, each commit subject, and the pull request URL in your response.
+6. **Clean up.** After a merge, delete the merged work without asking, then report. The user's
+   instruction to clean up is the standing authorization. A branch is merged when `main`
+   contains it or when its pull request is merged on GitHub, so squash-merged branches count.
+   `git branch --merged` alone misses them.
+   1. Remove the merged branch's worktree with `git worktree remove <path>`, and delete the
+      folders you created for the work: a scratch clone, build output outside tracked files.
+   2. Delete the local branch with `git branch -d <branch>`. For a squash-merged branch, use
+      `git branch -D <branch>` after `gh pr list --head <branch> --state merged` shows its pull
+      request.
+   3. Delete the remote branch with `git push origin --delete <branch>` if it still exists.
+      The pull request's Restore branch button brings one back.
+   4. Sweep the repository. Apply steps 1 to 3 to every other merged local branch, with the
+      worktrees you created for them. Then run `git worktree prune`.
+   5. Keep unmerged branches, a branch checked out in another session's worktree, that worktree,
+      a worktree with changes, the worktree you run in, and every folder you did not create.
+      The tool that created the worktree you run in removes it. Never force a removal: no
+      `--force` on `git worktree remove`. List a worktree that refuses removal as kept.
+   6. List what you deleted and what you kept, each branch and folder on one line.
+
+State the branch name, each commit subject, the pull request URL, and the clean-up list in your
+response.
 
 ## Commit messages
 
