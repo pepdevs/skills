@@ -20,7 +20,7 @@ artifact's data and its comments, then record the revision with the inbox.
 Every idea artifact starts from [the template](../assets/idea-artifact.html), so each one has the same
 outline, blocks and look, and the user finds the Why, an increment or a question in the same place.
 
-1. Copy the template. Keep its `<style>`, outline, pager and scripts exactly as they are.
+1. Copy the template. Keep its `<style>`, outline, comment bar and scripts exactly as they are.
 2. Fill the `<title>`, the eyebrow with the repository and the idea's number, and the blocks `why`,
    `increments`, `questions`, `decisions` and `out`. Replace every example.
 3. Draw only inside a `<figure class="slot">`: inside the Why, inside an increment, or inside a
@@ -32,7 +32,7 @@ outline, blocks and look, and the user finds the Why, an increment or a question
 node <clarify-skill>/scripts/check-artifact.mjs <the artifact file>
 ```
 
-The template shows one item at a time: the outline picks it, Previous and Next step through the rest,
+The template shows one item at a time: the outline picks it, the left and right arrow keys step through the rest,
 and the address names it, so a link opens one increment or question.
 
 ## Mark the sections

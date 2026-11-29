@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks an idea artifact against the template in assets/idea-artifact.html: the same style, pager and
+// Checks an idea artifact against the template in assets/idea-artifact.html: the same style, comment bar and
 // scripts, every block the outline and the inbox read, and well-formed questions. Prints each problem.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const TEMPLATE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'idea-artifact.html');
 const BLOCKS = ['why', 'increments', 'questions', 'decisions', 'out'];
-const PARTS = ['nav', 'meter-fill', 'meter-text', 'name', 'pick-status', 'prev', 'next', 'comment'];
+const PARTS = ['nav', 'meter-fill', 'meter-text', 'name', 'pick-status', 'comment-bar', 'comment'];
 
 const uncommented = (html) => html.replace(/<!--[\s\S]*?-->/g, '');
 const tags = (html, name) => [...uncommented(html).matchAll(new RegExp(`<${name}\\b[^>]*>[\\s\\S]*?</${name}>`, 'gi'))].map((m) => m[0]);
@@ -38,7 +38,7 @@ export function checkArtifact(html, template = fs.readFileSync(TEMPLATE, 'utf8')
         if (!block) { problems.push(`the block id="${id}" is missing`); continue; }
         if (!/\sdata-outline=["'][^"']+["']/.test(block.slice(0, block.indexOf('>') + 1))) problems.push(`the block id="${id}" lacks its data-outline name`);
     }
-    for (const id of PARTS) if (!hasId(html, id)) problems.push(`the element id="${id}" is missing; keep the outline and the pager`);
+    for (const id of PARTS) if (!hasId(html, id)) problems.push(`the element id="${id}" is missing; keep the outline and the comment bar`);
 
     const why = section(html, 'why');
     if (why) {
