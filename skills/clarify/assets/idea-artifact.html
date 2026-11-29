@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <!--
   Idea artifact template (clarify skill, assets/idea-artifact.html). references/idea-artifact.md is its contract.
-  Copy this file for a new idea. Keep the <style>, the outline, the pager and both scripts as they are.
+  Copy this file for a new idea. Keep the <style>, the outline, the comment bar and both scripts as they are.
   Fill: <title>, the eyebrow, #why, #increments, #questions, #decisions, #out. Replace every example.
   Draw freely only inside <figure class="slot">: inside the Why, inside an increment, or inside a question's options.
   The page shows one item at a time: the Why, each increment, each question, the decisions, the exclusions.
@@ -91,13 +91,9 @@ figure.slot svg{display:block;max-width:100%;height:auto}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn{font:600 0.94rem var(--font);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:var(--r-control);padding:8px 16px;cursor:pointer}
 
-/* Pager: previous and next item */
-.pager{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:18px}
-.pager .btn{display:grid;gap:2px;text-align:left;max-width:calc(50% - 5px);min-width:0}
-.pager .btn small{font:600 0.7rem var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
-.pager .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pager #next{margin-left:auto;text-align:right}
-.pager #comment{order:3;flex-basis:100%;max-width:none;text-align:center}
+/* Comment bar */
+.pager{border-top:1px solid var(--line);padding-top:18px}
+.pager #comment{width:100%}
 
 /* Decisions and exclusions */
 .list{margin:0;padding:0;list-style:none;display:grid;gap:0;background:var(--card);border-radius:var(--r-card);padding:6px 22px}
@@ -203,16 +199,14 @@ figure.slot svg{display:block;max-width:100%;height:auto}
       </ul>
     </section>
 
-    <nav class="pager" aria-label="Items">
-      <button type="button" class="btn" id="prev"><small>Previous</small><span></span></button>
-      <button type="button" class="btn" id="next"><small>Next</small><span></span></button>
-      <button type="button" class="btn" id="comment" hidden>Comment</button>
-    </nav>
+    <div class="pager" id="comment-bar" hidden>
+      <button type="button" class="btn" id="comment">Comment</button>
+    </div>
   </main>
 </div>
 
 <script>
-/* Outline: one item at a time. Built from the blocks, the increments and the questions; the address names the item. Keep as is. */
+/* Outline: one item at a time. Built from the blocks, the increments and the questions; the address names the item; the left and right arrow keys step through the items. Keep as is. */
 (()=>{
   document.getElementById('name').textContent=document.title;
   const nav=document.getElementById('nav'),items=[];
@@ -227,19 +221,20 @@ figure.slot svg{display:block;max-width:100%;height:auto}
       else{el.id='q-'+el.dataset.question;const t='Q'+(i+1)+' '+(el.dataset.title||'');const d=span('','dot');d.dataset.dot=el.dataset.question;link(el,sec,t,[d,span(t)])}
     });
   });
-  const prev=document.getElementById('prev'),next=document.getElementById('next');
   let cur=0;
   function show(id,scroll){
     const i=items.findIndex(it=>it.el.id===id);cur=i<0?0:i;const it=items[cur];
     document.querySelectorAll('[data-outline]').forEach(sec=>sec.hidden=sec!==it.sec);
     items.forEach(x=>{if(x.el!==x.sec)x.el.hidden=x!==it;x.a.classList.toggle('here',x===it);if(x===it)x.a.setAttribute('aria-current','true');else x.a.removeAttribute('aria-current')});
-    [[prev,items[cur-1]],[next,items[cur+1]]].forEach(([b,x])=>{b.hidden=!x;if(x)b.querySelector('span').textContent=x.title});
     if(matchMedia('(max-width:860px)').matches)nav.scrollLeft=it.a.offsetLeft-(nav.clientWidth-it.a.offsetWidth)/2;
     if(scroll)scrollTo({top:0});
   }
   const go=i=>{if(items[i])location.hash=items[i].el.id};
-  prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-  addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+  addEventListener('keydown',e=>{
+    const step={ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(!step||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest&&e.target.closest('input[type=text],textarea,[contenteditable]'))return;
+    e.preventDefault();go(cur+step);
+  });
   addEventListener('hashchange',()=>show(location.hash.slice(1),true));
   show(location.hash.slice(1),false);
 })();
@@ -289,7 +284,7 @@ figure.slot svg{display:block;max-width:100%;height:auto}
     if(!db)say('Saving is off: picks stay in this tab.');
     else db.collection('picks').onSnapshot(s=>{s.docs.forEach(d=>{const v=d.data()||{};state[d.id]=typeof v.other==='string'?{other:v.other}:{option:v.option}});paint()},()=>say('Your saved picks did not load. Reload the page.'));
     try{const c=typeof claude!=='undefined'?await claude.use('comments'):null;
-      if(c){const b=document.getElementById('comment');b.hidden=false;b.onclick=()=>c.openComposer({element:document.querySelector('.doc')})}}catch(e){}
+      if(c){document.getElementById('comment-bar').hidden=false;document.getElementById('comment').onclick=()=>c.openComposer({element:document.querySelector('.doc')})}}catch(e){}
   })();
 })();
 </script>
