@@ -233,7 +233,7 @@ already owns a command instead of copying it.
 
 ## Publish the artifact
 
-When the task names an idea artifact, publish each brief as its idea's artifact, with its figure first. The
+When the task names an idea artifact, write each brief as its idea's artifact, with its figure first. The
 Why states the job and who needs it, the increments state the change in build order with each review
 gate, and the questions hold the choices the operator still owns. Follow the artifact contract the task
 gives. The operator answers on the artifact and confirms it, and a build then reads it. The privacy

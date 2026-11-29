@@ -148,7 +148,7 @@ documents support, its threshold and cost source, and each entry's source file.
 
 ## Publish the artifact
 
-When the task names an idea artifact, publish each fix proposal as its idea's artifact. The Why states the
+When the task names an idea artifact, write each fix proposal as its idea's artifact. The Why states the
 finding with its measurement, the increments state the change in build order with each review gate,
 and the questions hold the choices the operator still owns. Follow the artifact contract the task gives.
 The operator answers on the artifact and confirms it, and a build then reads it. The privacy rules below
