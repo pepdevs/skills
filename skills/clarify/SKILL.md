@@ -45,9 +45,9 @@ One explicit approval can confirm both understanding and the plan revision when 
 
 **With an idea inbox that records artifacts.** The inbox holds each idea, shows its artifact and records the
 user's Confirm of one version. Its README gives the exact syntax of its commands. When the request
-is an idea the inbox already holds, publish its artifact at the idea's address; when it is new, file the
-idea first. Start the artifact from [the template](assets/idea-artifact.html), check it, publish it and record
-each version as [the idea artifact contract](references/idea-artifact.md) sets out. Draft without a branch, commit, plan file or PR. Report the artifact's address and the
+is an idea the inbox already holds, record the next version of its artifact; when it is new, file the
+idea first. Start the artifact from [the template](assets/idea-artifact.html), check it and record each
+version with the inbox, which hosts it, as [the idea artifact contract](references/idea-artifact.md) sets out. Draft without a branch, commit, plan file or PR. Report the artifact's address in the inbox and the
 unresolved choices. A small change that one session finishes in one pull request needs no artifact:
 build it in the session.
 
@@ -123,8 +123,8 @@ the `questions` section and the artifact's picks hold them.
 Take a revision in one round: apply every answer the user gave to the plan, move each answered
 question into the principles or increments, redraw the view, and publish once.
 
-- On an idea's artifact, read the artifact, its picks and its comments, apply each, publish the next version
-  at the same address and record it, as [the idea artifact contract](references/idea-artifact.md) sets out.
+- On an idea's artifact, read the artifact, its picks and its comments from the inbox, apply each, and
+  record the next version, as [the idea artifact contract](references/idea-artifact.md) sets out.
 - On a plan PR, edit the PR branch, run the validator, commit and push.
 
 Keep each revision small, with a message that names what changed, such as

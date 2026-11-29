@@ -179,7 +179,7 @@ Draw one figure per proposal, so the operator sees where the problem is.
 
 ## Publish the artifact
 
-When the task names an idea artifact, publish each proposal as its idea's artifact, with its figure first. The
+When the task names an idea artifact, write each proposal as its idea's artifact, with its figure first. The
 Why states the boundary and the resource, the increments state the smallest fix in build order with
 each review gate, and the questions hold the choices the operator still owns. Follow the artifact
 contract the task gives, and keep what the proposal keeps out of its text out of the artifact. The

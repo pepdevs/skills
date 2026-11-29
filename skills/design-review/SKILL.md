@@ -166,7 +166,7 @@ A research proposal carries each reference screenshot with the public page it sh
 
 ## Publish the artifact
 
-When the task names an idea artifact, publish each proposal as its idea's artifact, with the prototype and its
+When the task names an idea artifact, write each proposal as its idea's artifact, with the prototype and its
 switches as the artifact's figure. The Why states the problem the screen has today, the increments state
 the change in build order with each review gate, and the questions hold the choices the operator
 still owns, one per switch. Follow the artifact contract the task gives. The operator answers on the
