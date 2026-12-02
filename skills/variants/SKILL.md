@@ -25,7 +25,9 @@ Keep the theme's colours. Typeface, scale, spacing and structure are open.
 
 ## Steps
 
-1. List the screen's fields and the decision the operator makes from the screen.
+1. List the screen's fields and the decision the operator makes from the screen. On a redesign, a
+   new version or a fresh start, start from the decision the screen serves, then list the fields
+   that decision needs.
 2. Write the axis grid: one row per variant, one column per axis, one position in each cell.
 3. Check the grid against these criteria, and change rows until it meets every one:
    - Each pair of variants differs on at least four axes.
@@ -33,6 +35,7 @@ Keep the theme's colours. Typeface, scale, spacing and structure are open.
    - At least one variant hides a field that the others show.
    - At least one variant changes the typeface or the type scale.
    - The variants use at least two densities and two margin positions.
+   - On a redesign, no row has today's structure and content.
 4. Name each variant by its main idea in two to four words.
 5. Draw each variant from its grid row, with the same invented data in every variant.
 6. Present the grid above the variants. Under each variant, write one line on what it gives up.
