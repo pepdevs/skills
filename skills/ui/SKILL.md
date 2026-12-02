@@ -46,6 +46,14 @@ Run one loop per screen or area, with one pull request each.
 A subagent's brief for step 7 names the prototype file, the picked options and the prototype's
 screenshots. Run steps 8 to 10 yourself on what it returns.
 
+## Redesign
+
+A redesign, a new version or a fresh start changes two steps of the loop:
+
+- Step 1: today's capture is the baseline to compare the prototype against. Read today's screen for
+  its facts and data.
+- Step 3: draw only the fields the operator decides from.
+
 ## First screen of an app
 
 The first loop also picks the look. Give the ground, the card, the primary colour, the typeface,
