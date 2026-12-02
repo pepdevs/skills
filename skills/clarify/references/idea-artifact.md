@@ -50,10 +50,13 @@ is refused and records nothing. The template carries all of them, with the block
 
 Write each open question with at least two options and one marked as recommended, so the user picks
 from concrete candidates and a revision applies the pick. Keep each option's label to 40 characters.
-Draw the options of a question about design, as an `<svg>` or `<img>` inside each option's label: a
-screen, a record or data shape, or a behaviour the user would see, on the plan's invented values. The
-user then sees the difference without reading the design terms. A question about a cost, a source or
-an order of work can stay as text.
+Draw each option of a question about design inside the option's label, as an inline `<svg>` or as an
+`<img>` whose `src` is a `data:` URL, since the inbox shows the artifact with no address to load a file
+from. Draw the whole screen, record or behaviour the option changes, at its real proportions, such as
+390 by 800 for a phone screen, on the plan's invented values. The inbox shows a question's options side
+by side at full height, so the user sees the difference without reading the design terms; the
+template's page shows each drawing at most 320 px high. A question about a cost, a source or an order
+of work can stay as text.
 
 Use the user's terms and the invented values the plan states.
 

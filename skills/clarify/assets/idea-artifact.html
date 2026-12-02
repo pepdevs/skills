@@ -86,7 +86,7 @@ figure.slot svg{display:block;max-width:100%;height:auto}
 .rec{font:700 0.7rem var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--ok);white-space:nowrap}
 .opt.other{grid-column:1/-1}
 .opt.other input[type=text]{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
-.opt svg{width:100%;height:auto;display:block}
+.opt svg{width:100%;height:auto;max-height:320px;display:block}
 .status{font-size:0.88rem;color:var(--muted)}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn{font:600 0.94rem var(--font);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:var(--r-control);padding:8px 16px;cursor:pointer}
@@ -164,7 +164,7 @@ figure.slot svg{display:block;max-width:100%;height:auto}
       </ol>
     </section>
 
-    <!-- FILL: one [data-question] per open question, two or three options, one marked Recommended, labels up to 40 characters. Draw the options of a question about design: a screen, a record or a behaviour. With nothing open, the section holds only <p>Nothing is open.</p> and the status line. -->
+    <!-- FILL: one [data-question] per open question, two or three options, one marked Recommended, labels up to 40 characters. Draw each option of a question about design as the whole screen, record or behaviour it changes, at its real proportions, inline in the option. With nothing open, the section holds only <p>Nothing is open.</p> and the status line. -->
     <section class="block" id="questions" data-outline="Questions">
       <h2>Open questions</h2>
 
@@ -173,9 +173,9 @@ figure.slot svg{display:block;max-width:100%;height:auto}
         <p class="blocks">Blocks increment 1</p>
         <div class="opts">
           <label class="opt"><span class="row"><input type="radio" name="order" value="1"><span class="label">The largest group</span><span class="rec">Recommended</span></span><span class="status">What needs the most attention shows first.</span>
-            <svg viewBox="0 0 260 100" role="img" aria-label="Example: groups ordered by size" font-size="11"><rect x="0" y="0" width="260" height="100" rx="10" class="m-frame"/><text x="12" y="22" font-weight="700" style="fill:var(--fg)">Groups</text><text x="12" y="44" style="fill:var(--fg)">Food</text><text x="248" y="44" text-anchor="end" style="fill:var(--muted)">12</text><text x="12" y="64" style="fill:var(--fg)">Home</text><text x="248" y="64" text-anchor="end" style="fill:var(--muted)">7</text><text x="12" y="84" style="fill:var(--fg)">Car</text><text x="248" y="84" text-anchor="end" style="fill:var(--muted)">3</text></svg></label>
+            <svg viewBox="0 0 240 400" role="img" aria-label="Example: groups ordered by size" font-size="13"><rect width="240" height="400" rx="22" class="m-frame"/><text x="20" y="40" font-size="17" font-weight="800" style="fill:var(--fg)">Groups</text><rect x="12" y="62" width="216" height="44" rx="10" class="m-card"/><text x="26" y="89" style="fill:var(--fg)">Food</text><text x="214" y="89" text-anchor="end" style="fill:var(--muted)">12</text><rect x="12" y="114" width="216" height="44" rx="10" class="m-card"/><text x="26" y="141" style="fill:var(--fg)">Home</text><text x="214" y="141" text-anchor="end" style="fill:var(--muted)">7</text><rect x="12" y="166" width="216" height="44" rx="10" class="m-card"/><text x="26" y="193" style="fill:var(--fg)">Car</text><text x="214" y="193" text-anchor="end" style="fill:var(--muted)">3</text></svg></label>
           <label class="opt"><span class="row"><input type="radio" name="order" value="2"><span class="label">Alphabetical</span></span><span class="status">A group keeps its place from week to week.</span>
-            <svg viewBox="0 0 260 100" role="img" aria-label="Example: groups in alphabetical order" font-size="11"><rect x="0" y="0" width="260" height="100" rx="10" class="m-frame"/><text x="12" y="22" font-weight="700" style="fill:var(--fg)">Groups</text><text x="12" y="44" style="fill:var(--fg)">Car</text><text x="248" y="44" text-anchor="end" style="fill:var(--muted)">3</text><text x="12" y="64" style="fill:var(--fg)">Food</text><text x="248" y="64" text-anchor="end" style="fill:var(--muted)">12</text><text x="12" y="84" style="fill:var(--fg)">Home</text><text x="248" y="84" text-anchor="end" style="fill:var(--muted)">7</text></svg></label>
+            <svg viewBox="0 0 240 400" role="img" aria-label="Example: groups in alphabetical order" font-size="13"><rect width="240" height="400" rx="22" class="m-frame"/><text x="20" y="40" font-size="17" font-weight="800" style="fill:var(--fg)">Groups</text><rect x="12" y="62" width="216" height="44" rx="10" class="m-card"/><text x="26" y="89" style="fill:var(--fg)">Car</text><text x="214" y="89" text-anchor="end" style="fill:var(--muted)">3</text><rect x="12" y="114" width="216" height="44" rx="10" class="m-card"/><text x="26" y="141" style="fill:var(--fg)">Food</text><text x="214" y="141" text-anchor="end" style="fill:var(--muted)">12</text><rect x="12" y="166" width="216" height="44" rx="10" class="m-card"/><text x="26" y="193" style="fill:var(--fg)">Home</text><text x="214" y="193" text-anchor="end" style="fill:var(--muted)">7</text></svg></label>
           <label class="opt other"><span class="row"><input type="radio" name="order" value="other"><span class="label">Other</span></span><input type="text" id="other-order" maxlength="500" aria-label="Other answer to Group order"></label>
         </div>
       </div>
