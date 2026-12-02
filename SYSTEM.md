@@ -10,6 +10,7 @@ generic hosts, providers, services and tools, and that no skill file names a hom
 this repository's GitHub owner.
 `.github/workflows/check.yml` runs that check for pull requests and pushes to main, and
 `.githooks/pre-push` runs it before every push.
+`.github/dependabot.yml` asks for monthly updates of the actions that workflow pins.
 
 `README.md` explains installation. `AGENTS.md` owns editing rules. `LICENSE` and `NOTICE.md`
 record licensing and attribution. `.gitignore` excludes generated local files.
