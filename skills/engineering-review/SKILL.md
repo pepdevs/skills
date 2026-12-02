@@ -79,6 +79,11 @@ on. Security advisories and alerts belong to the Security lead: file nothing for
 A problem: a direct dependency one or more major versions behind, a runtime past or within six
 months of end of life, or runtime versions that disagree.
 
+Propose the latest stable release as the target; a beta or release candidate is never a target.
+For a runtime with long-term support lines, propose the newest of those lines. When another
+dependency caps the version below the target, name the cap and propose that dependency's upgrade
+in the same change, or the release that lifts the cap.
+
 ### Triage
 
 The task supplies the target's open ideas that no lead filed, each with its ID, title and
