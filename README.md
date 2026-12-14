@@ -51,6 +51,7 @@ The installer fetches that revision; updating the revision is a separate decisio
 | `engineering-review` | Measure a repository's gates, structure, package currency and open ideas, and propose the largest problems |
 | `git` | Apply the author's branch, commit, and pull-request preferences |
 | `judge` | Settle a disagreement over an approach with a blind pick by a fresh agent |
+| `map-review` | Challenge one slice of a map of claims against current public evidence, and propose each change with its sources |
 | `operations-review` | Read a running host's schedules, backups, capacity and app health read-only, and record a status of what broke |
 | `process-review` | Label the operator's prompts, find the rules they repeat and propose each one in the file every agent reads |
 | `product-review` | Keep a repository's vision page and propose briefs against it |
