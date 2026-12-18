@@ -1,14 +1,5 @@
 {
   "skills": {
-    "gh-stack": {
-      "repository": "https://github.com/github/gh-stack",
-      "path": "skills/gh-stack",
-      "when": "Required for stacked branches; omit only when using a skill exclusively without stacked work.",
-      "commands": [
-        "gh",
-        "gh stack"
-      ]
-    },
     "security-audit": {
       "repository": "https://github.com/cloudflare/security-audit-skill",
       "path": "skills/security-audit",
@@ -22,7 +13,6 @@
         "clarify",
         "critique",
         "engineering-review",
-        "git",
         "operations-review",
         "product-review",
         "ticket-authoring"
@@ -34,15 +24,8 @@
         "clarify",
         "critique",
         "engineering-review",
-        "git",
         "operations-review",
         "product-review"
-      ]
-    },
-    "gh stack": {
-      "source": "https://github.com/github/gh-stack",
-      "usedBy": [
-        "git"
       ]
     },
     "node": {
@@ -61,12 +44,6 @@
         "design-review",
         "engineering-review",
         "product-review"
-      ]
-    },
-    "wf": {
-      "source": "https://github.com/pepdevs/workflow",
-      "usedBy": [
-        "project"
       ]
     },
     "ssh": {

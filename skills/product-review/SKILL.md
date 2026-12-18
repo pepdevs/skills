@@ -1,6 +1,6 @@
 ---
 name: product-review
-description: Product review of one repository against its vision page, docs/vision.md, which states who uses it, the jobs it does, the jobs it takes on next and what it leaves to other tools. When the repository has no vision page, drafts one from its documents, plans, use cases, the operator's prompts and strategy notes, and opens it as a draft pull request. When the page exists, proposes up to two briefs against it, each with a figure drawn from its evidence, and opens a pull request to change the page when the operator's decision reasons contradict a section. Runs the checks its product runbook lists and keeps that runbook current through proposals. Use when a task asks to run the product lead or for a product review of a repository.
+description: Product review of one repository against its vision page. Use when a task asks to run the product lead or for a product review of a repository.
 ---
 
 # Product review
@@ -22,7 +22,7 @@ life context can hold real figures, places and names, so they stay in the notes 
 notes, read results and drafts there. The only file the run writes into the checkout is
 `docs/vision.md`.
 
-Write with `writing-style`, Documentation register, with no marketing tone.
+Write with no marketing tone.
 
 ## Read the task
 
@@ -129,8 +129,7 @@ this pull request, the order of Jobs next in one line each, and the evidence sou
 1. Run the [Privacy check](#privacy-check) on `docs/vision.md` and fix what it finds.
 2. Install dependencies the way the repository says when they are missing.
 3. Run the document and privacy checks the runbook lists, and fix what fails.
-4. Commit only `docs/vision.md` on a new branch with the given commit message, as the `git` skill
-   sets out.
+4. Commit only `docs/vision.md` on a new branch with the given commit message.
 5. Push the branch. When a hook fails, fix the cause, commit and push again. Never bypass a hook.
 6. Run the Privacy check on `<notes>/pr.md`, then open the pull request as a draft against the
    default branch, with the given title and `<notes>/pr.md` as its body.
