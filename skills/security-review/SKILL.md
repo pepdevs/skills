@@ -25,7 +25,7 @@ endpoint, external service or other person's data. Use invented principals and s
 
 ## Read the repository
 
-1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root.
+1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root.
 2. Read the security runbook, `docs/runbooks/security.md`. It names the repository's routes, its
    trust boundaries, where secrets live, who may call what, and the read-only checks for each area.
 3. List the principals (people, other apps, anyone who can reach the network), the resources they

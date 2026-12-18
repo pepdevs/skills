@@ -1,3 +1,4 @@
 #!/bin/sh
-# Runs the structural check before every push. Enable with: git config core.hooksPath .githooks
+baseline gate --hook || exit 1
+baseline check || exit 1
 exec node scripts/check.mjs

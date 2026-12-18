@@ -17,7 +17,7 @@ check output and figures to the notes directory.
 
 ## Read the repository
 
-1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root, and each `AGENTS.md`
+1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root, and each `AGENTS.md`
    in a folder a concern touches.
 2. Note the check and its tiers, the hooks and the hosted workflows, and each budget the
    repository states, with the file and line that state it.
@@ -35,7 +35,7 @@ repository: what each measures, its read-only command, its threshold and the sou
 4. A check that needs a service the checkout lacks, or no longer runs, stays unrun: note it and go
    on.
 
-When the repository has no engineering runbook, measure what its `AGENTS.md`, `SYSTEM.md` and
+When the repository has no engineering runbook, measure what its `AGENTS.md` and
 `README.md` state, say so in the record, and file the runbook proposal in
 [Keep the runbook](#keep-the-runbook).
 
@@ -59,7 +59,7 @@ runbook's threshold, a flaky test or workflow, or a revisit condition that holds
 
 ### Code structure
 
-Duplicated code, module size per file and per folder `SYSTEM.md` names, churn hot spots and files
+Duplicated code, module size per file and per folder `README.md` names, churn hot spots and files
 changed together over 90 days, and architecture exceptions: allow lists and inline suppressions,
 compared with 90 days ago.
 

@@ -4,7 +4,6 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
-// Validate portable resources and explicitly declared cross-source composition.
 export function validateRepository(root) {
     const failures = [];
     const read = (name) => {
@@ -66,31 +65,20 @@ export function validateRepository(root) {
     return failures;
 }
 
-// A lead skill states intent; the commands, hosts and services it measures live in the runbook of
-// the repository it runs on. These categories name generic tools and providers, nothing of one system.
-export const leadWords = [
-    // remote access and privilege
-    'ssh', 'scp', 'rsync', 'sudo',
-    // service managers and schedulers
-    'systemd', 'systemctl', 'journalctl', 'cron', 'crontab',
-    // containers and provisioning
-    'docker', 'podman', 'kubernetes', 'kubectl', 'helm', 'ansible', 'ansible-playbook', 'terraform',
-    // backup tools and storage providers
-    'restic', 'borg', 'rclone', 'b2', 'backblaze', 's3', 'aws', 'azure', 'gcp', 'cloudflare', 'hetzner',
-    // code hosting and its automation
-    'github actions', 'dependabot', 'gh', 'gitlab',
-    // package managers and test runners
-    'npm', 'npx', 'pnpm', 'yarn', 'pip', 'vitest', 'jest', 'mocha', 'pytest', 'eslint', 'jscpd',
-    // browser drivers
-    'playwright', 'puppeteer', 'selenium', 'chrome', 'chromium',
-    // notification, network and monitoring services
-    'ntfy', 'tailscale', 'wireguard', 'grafana', 'prometheus', 'uptime kuma',
-    // databases and HTTP clients
-    'postgres', 'postgresql', 'sqlite', 'curl', 'wget',
-];
+const leadWordsByCategory = {
+    remoteAccessAndPrivilege: ['ssh', 'scp', 'rsync', 'sudo'],
+    serviceManagersAndSchedulers: ['systemd', 'systemctl', 'journalctl', 'cron', 'crontab'],
+    containersAndProvisioning: ['docker', 'podman', 'kubernetes', 'kubectl', 'helm', 'ansible', 'ansible-playbook', 'terraform'],
+    backupToolsAndStorageProviders: ['restic', 'borg', 'rclone', 'b2', 'backblaze', 's3', 'aws', 'azure', 'gcp', 'cloudflare', 'hetzner'],
+    codeHostingAndItsAutomation: ['github actions', 'dependabot', 'gh', 'gitlab'],
+    packageManagersAndTestRunners: ['npm', 'npx', 'pnpm', 'yarn', 'pip', 'vitest', 'jest', 'mocha', 'pytest', 'eslint', 'jscpd'],
+    browserDrivers: ['playwright', 'puppeteer', 'selenium', 'chrome', 'chromium'],
+    notificationNetworkAndMonitoringServices: ['ntfy', 'tailscale', 'wireguard', 'grafana', 'prometheus', 'uptime kuma'],
+    databasesAndHttpClients: ['postgres', 'postgresql', 'sqlite', 'curl', 'wget'],
+};
 
-// The repository's GitHub owner names its own system; a skill that names one of its repositories
-// publishes how that system is laid out.
+export const leadWords = Object.values(leadWordsByCategory).flat();
+
 function remoteOwner(root) {
     try { return execFileSync('git', ['-C', root, 'remote', 'get-url', 'origin'], { encoding: 'utf8' }).match(/github\.com[:/]([\w.-]+)\//)?.[1] ?? null; }
     catch { return null; }
@@ -117,10 +105,6 @@ export function leadWordFailures(root, directory) {
     return failures;
 }
 
-// Accept the YAML subset skill front matter uses: top-level keys holding a quoted, plain or block
-// scalar, or a mapping of such keys one level deeper. A plain scalar that YAML would read as
-// something else, such as a nested mapping after ': ' or a comment after ' #', fails here, before an
-// installer skips the skill.
 export function frontMatterFailures(text) {
     const failures = [];
     const keys = new Set();
