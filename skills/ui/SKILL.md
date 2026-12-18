@@ -9,8 +9,8 @@ The operator picks a web app's look by eye on a prototype. The build matches the
 A written rule records what two built screens share.
 
 - **Operator**: the person who owns the app and picks its look.
-- **Frontend document**: the file in the app's repository that records each screen's pick and the
-  rules its screens share. Use the one the repository names. Create `docs/frontend.md` when it has
+- **Frontend document**: the file in the app's repository that records the rules its screens
+  share. Use the one the repository names. Create `docs/frontend.md` when it has
   none.
 - **Shared registry**: the component registry the operator's own instructions name. Apps copy
   components from it and own the copies.
@@ -35,7 +35,8 @@ Run one loop per screen or area, with one pull request each.
    harness's page tool, such as Claude's Artifact, or the static host the operator names.
    Screenshot the options you recommend.
 6. Wait for the pick. The operator answers with option names, and the pick stands over your
-   recommendation. Record the pick and the prototype's link in the app's frontend document.
+   recommendation. Link the prototype and the pick from the idea's artifact or the pull request
+   body. The prototype lives at its published page: commit no copy to the app's repository.
 7. Build the screen in the app from the app's own component copies.
 8. Capture the built screen on phone and desktop, in light and dark, on seeded invented data.
 9. Put each capture beside the prototype's screenshot of the picked options. Fix each difference,
@@ -43,7 +44,7 @@ Run one loop per screen or area, with one pull request each.
 10. Present the captures and the list. The screen is done when the list names every difference a
     reader can see between a capture and the prototype.
 
-A subagent's brief for step 7 names the prototype file, the picked options and the prototype's
+A subagent's brief for step 7 names the prototype's link, the picked options and the prototype's
 screenshots. Run steps 8 to 10 yourself on what it returns.
 
 ## Redesign
