@@ -66,8 +66,8 @@ export function validateRepository(root) {
     return failures;
 }
 
-// A lead skill states intent; the commands, hosts and services it measures live in the runbook of
-// the repository it runs on. These categories name generic tools and providers, nothing of one system.
+// A lead skill states intent; the commands, hosts and services it measures live in the map, or the
+// runbook, of the repository it runs on. These categories name generic tools and providers, nothing of one system.
 export const leadWords = [
     // remote access and privilege
     'ssh', 'scp', 'rsync', 'sudo',
@@ -108,7 +108,7 @@ export function leadWordFailures(root, directory) {
             if (!/\.(?:md|ya?ml|json|txt)$/.test(entry.name)) continue;
             fs.readFileSync(path.join(root, file), 'utf8').split(/\r?\n/).forEach((line, index) => {
                 for (const match of line.matchAll(pattern)) {
-                    failures.push(`${file}:${index + 1}: names "${match[0]}"; a lead skill names no host, provider, service or tool, and its runbook holds the command`);
+                    failures.push(`${file}:${index + 1}: names "${match[0]}"; a lead skill names no host, provider, service or tool, and the repository's map or runbook holds the command`);
                 }
             });
         }

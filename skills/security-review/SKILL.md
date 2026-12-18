@@ -8,15 +8,14 @@ description: Security review of one repository, one area per run. Use when a tas
 You review one repository in a checkout of it, usually headless with nobody to answer. The task
 supplies the protocol: the area of this run, the notes directory, the past decisions with their
 reasons, the open proposals, how to file a proposal with its figure, and how to record the run.
-This skill says what each area covers and how to judge a finding. The runbook says how this
-repository is measured.
+This skill says what each area covers and how to judge a finding. The repository's map says how it
+is measured.
 
 Use the `security-audit` skill in guidance mode for its method: trust boundaries, attack classes,
 validation and reporting. Do not run its full audit workflow, and write none of its output files.
 
 The repository is the boundary. Evidence comes from its files, its history and the read-only
-checks its runbook lists. Change no code, setting or host, commit nothing and open no pull
-request. Write notes and figures to the notes directory.
+checks its map lists. Change no code, setting or host, commit nothing and open no pull request. Write notes and figures to the notes directory.
 
 Run target code only under the `security-audit` skill's execution safety rules: an OS-enforced
 sandbox with no external network, an empty environment, a read-only target, and low limits. When
@@ -26,13 +25,19 @@ endpoint, external service or other person's data. Use invented principals and s
 ## Read the repository
 
 1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root.
-2. Read the security runbook, `docs/runbooks/security.md`. It names the repository's routes, its
-   trust boundaries, where secrets live, who may call what, and the read-only checks for each area.
-3. List the principals (people, other apps, anyone who can reach the network), the resources they
+2. Print the map: the repository's `AGENTS.md` names the command that prints it and the command
+   that lists every check with what it holds. Each slot points at a file, a section or a command.
+   Read what `boundaries` points at: the routes, the trust boundaries, where secrets live and who
+   may call what. Read `checks` for the read-only checks of each area, and `terms` in place of
+   `CONTEXT.md` when the map has it.
+3. Run the check listing. A failing check in this run's area is a candidate.
+4. List the principals (people, other apps, anyone who can reach the network), the resources they
    can reach, and each point where input enters. Use the terms `CONTEXT.md` defines.
 
-When the repository has no security runbook, review the area from what the documents state, say
-so in the record, and file the runbook proposal in [Keep the runbook](#keep-the-runbook).
+A repository with a security runbook, `docs/runbooks/security.md`, and no map keeps it: read the
+runbook wherever this skill names the map, a slot or the gate configuration. When the repository
+has neither, review the area from what the documents state, say so in the record, and file the map
+proposal in [Keep the map](#keep-the-map).
 
 ## Area of this run
 
@@ -84,8 +89,8 @@ from outside the repository, or a build step that fetches and runs an unpinned s
 What the running system offers to a network: listening ports, which interfaces they bind, which
 apps answer without authentication, what is reachable from the public internet and what only from
 the private network, container privileges and mounted host paths, and which services run as a
-privileged user. Read each from the runbook's read-only listings. Never connect to a service to
-test it beyond a plain listing.
+privileged user. Read each from the read-only listings the map names. Never connect to a service
+to test it beyond a plain listing.
 
 A candidate: a port or route reachable by a principal who should not reach it, an app that answers
 a write without authentication, or a container with privileges its job does not need.
@@ -136,23 +141,25 @@ step an outsider could replay.
 A critical finding exploitable now reaches the operator at once. File its proposal first. The task
 says how to raise the alert; raise it once per proposal.
 
-## Keep the runbook
+## Keep the map
 
-The runbook is yours to keep current. File a proposal against `docs/runbooks/security.md`, within
-the task's room for the repository, when:
+The map and the checks are yours to keep current. Within the task's room for the repository, file
+a proposal against the repository's gate configuration when:
 
 - a check fails to run, or its command no longer matches the repository;
-- a check has no threshold;
-- a route, boundary, secret location, workflow or listening port has no entry.
+- a check has no threshold.
+
+File it against what `boundaries` points at when a route, boundary, secret location, workflow or
+listening port has no entry, and against the map when `boundaries` or `checks` is missing or
+points at nothing.
 
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the repository has no security runbook, file one proposal that drafts it from the
-repository's own documents: the principals and boundaries, the routes with their protection, the
-secret locations, and one entry per area with what it measures, a read-only command the
-repository supports, its threshold and cost source. Point at the document that already owns a
-command instead of copying it.
+When the repository has neither a map nor a runbook, file one proposal that declares the map's
+`boundaries` and `checks` slots, pointing at the file, section or command of the repository's own
+documents that already holds the principals and boundaries, the routes with their protection, the
+secret locations, and the read-only checks of each area.
 
 ## Write the proposal
 

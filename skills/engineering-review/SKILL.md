@@ -8,7 +8,7 @@ description: Engineering review of one repository. Use when a task asks to run t
 You review one repository in a checkout of it, usually headless with nobody to answer. The task
 supplies the protocol: the notes directory, the past decisions with their reasons, the open ideas,
 how to file a proposal with its figure, and how to record the run. This skill says what each
-concern covers and how to judge it. The runbook says how this repository is measured.
+concern covers and how to judge it. The repository's map says how it is measured.
 
 The repository is the boundary. Evidence comes from its files, its history, its checks, its pull
 requests and the idea list. Runtime evidence from production hosts, logs or collectors is out of
@@ -24,20 +24,23 @@ check output and figures to the notes directory.
 3. Install dependencies the way the repository says.
 4. Use the terms `CONTEXT.md` defines in every proposal.
 
-## Runbook
+## Map
 
-The engineering runbook, `docs/runbooks/engineering.md`, lists the checks for each concern on this
-repository: what each measures, its read-only command, its threshold and the source of any cost.
+The repository's `AGENTS.md` names the command that prints its map and the command that lists
+every check with what it holds. Each slot of the map points at a file, a section or a command.
+This lead reads `checks` and `owners`, and `terms` in place of `CONTEXT.md` when the map has it.
 
-1. Read the runbook. Run every check it lists.
-2. Save each check's output to the notes directory.
-3. Judge each result by the concern's rules below and the threshold the runbook states.
+1. Print the map. Run the check listing and every check it lists.
+2. Save each check's output to the notes directory. A failing check is a finding.
+3. Judge what `checks` and `owners` point at by the concern's rules below and the threshold each
+   check states.
 4. A check that needs a service the checkout lacks, or no longer runs, stays unrun: note it and go
    on.
 
-When the repository has no engineering runbook, measure what its `AGENTS.md`, `SYSTEM.md` and
-`README.md` state, say so in the record, and file the runbook proposal in
-[Keep the runbook](#keep-the-runbook).
+A repository with an engineering runbook, `docs/runbooks/engineering.md`, and no map is measured
+from the runbook: read it wherever this skill names the map, a slot or the gate configuration.
+A repository with neither is measured from what its `AGENTS.md`, `SYSTEM.md` and `README.md`
+state: say so in the record, and file the map proposal in [Keep the map](#keep-the-map).
 
 ## Concerns
 
@@ -54,8 +57,8 @@ and workflows, and every revisit condition in an `AGENTS.md`.
 - Judge each revisit condition against current evidence: a measured time, a file that exists, a
   version, a merged change. Mark it holds, does not hold or undecided, with the evidence.
 
-A problem: a tier over its budget or within a tenth of it, a tier warning, a test file over the
-runbook's threshold, a flaky test or workflow, or a revisit condition that holds.
+A problem: a tier over its budget or within a tenth of it, a tier warning, a test file over its
+check's threshold, a flaky test or workflow, or a revisit condition that holds.
 
 ### Code structure
 
@@ -63,7 +66,7 @@ Duplicated code, module size per file and per folder `SYSTEM.md` names, churn ho
 changed together over 90 days, and architecture exceptions: allow lists and inline suppressions,
 compared with 90 days ago.
 
-A problem: a block repeated in three or more places, a file over the runbook's size threshold
+A problem: a block repeated in three or more places, a file over its check's size threshold
 that is also a churn hot spot, a pair changed together in most of their commits across a module
 boundary, or an exception list that grew.
 
@@ -114,22 +117,23 @@ description.
 4. File the triage proposal when the move list holds at least one move and the task says one is
    due.
 
-## Keep the runbook
+## Keep the map
 
-The runbook is yours to keep current. File a proposal against `docs/runbooks/engineering.md`,
-within the task's room for the repository, when:
+The map and the checks are yours to keep current. Within the task's room for the repository, file
+a proposal against the repository's gate configuration when:
 
 - a check fails to run, or its command no longer matches the repository;
 - a check has no threshold, or its threshold disagrees with a budget the repository states;
 - a gate, tier, workflow or package folder has no check.
 
+File it against the map when `checks` or `owners` is missing or points at nothing.
+
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the repository has no engineering runbook, file one proposal that drafts it from the
-repository's own documents and scripts: one entry per concern part above, each with what it
-measures, a read-only command the repository supports, its threshold and cost source, and each
-entry's source file. Point at the document that already owns a command instead of copying it.
+When the repository has neither a map nor a runbook, file one proposal that declares the map's
+`checks` and `owners` slots, each pointing at the file, section or command of the repository's own
+documents and scripts that already holds it.
 
 ## Write the proposal
 
