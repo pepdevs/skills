@@ -7,10 +7,7 @@ readers who did not attend the interview.
 
 Store one plan at `docs/plans/NNNN-slug.md`, using the next unused number. Respect an established
 repository plan directory when one exists. Its stable UUID survives renaming or moving the file.
-Its interactive view sits beside it as `NNNN-slug.html`, and the view's images and the images of
-its questions sit in the asset folder `NNNN-slug/`. A plan inbox allocates the number, holds the
-draft and shows it with its view; the build commits the confirmed plan, view and asset folder at
-this path.
+The plan file is the only file the plan commits: a prototype lives at its published page.
 
 ```yaml
 ---
@@ -37,8 +34,7 @@ structure.
 - **Why:** The first section, `## Why`, of at most three sentences for the user who reads the plan
   cold, days after the interview: what they see wrong or missing today, what they get once it is
   built, and where the request came from (the user's words, an idea or a lead's finding). Use the
-  user's terms and name no file, prop or code path. A plan inbox shows this section on the plan's
-  card and above its view.
+  user's terms and name no file, prop or code path.
 - **Purpose and success:** State the problem, who needs the result, and the evidence behind the
   need. Define the result as observable acceptance: the questions it answers, the commands or
   behaviour that answer them, and how a reader checks each one.
@@ -60,12 +56,11 @@ Each question is a `###` heading under `## Open questions`, followed by these li
 
 1. `Blocks:` and what the question holds up, such as `Blocks: increment 3`.
 2. Optionally `Changes the design.` on its own line, for a question whose options differ on
-   something the user judges by sight.
-3. A list of options, one per line. Mark exactly one `(recommended)`. An option may end with the
-   name of an image in the plan's asset folder, in backticks, which draws that option. Under
-   `Changes the design.` every option names one.
+   something the user judges by sight, followed by `Prototype:` and the link to the published
+   prototype that switches between them.
+3. A list of options, one per line. Mark exactly one `(recommended)`.
 
-An option's label, without `(recommended)` and its image, holds at most 40 characters.
+An option's label, without `(recommended)`, holds at most 40 characters.
 
 ```markdown
 ## Open questions
@@ -73,8 +68,9 @@ An option's label, without `(recommended)` and its image, holds at most 40 chara
 ### Where does the list sit on a phone?
 Blocks: increment 3
 Changes the design.
-- Above the detail (recommended) `list-above.png`
-- In a drawer `list-drawer.png`
+Prototype: https://example.com/list-placement
+- Above the detail (recommended)
+- In a drawer
 
 ### Which window counts a stale run?
 Blocks: increment 2
@@ -82,10 +78,8 @@ Blocks: increment 2
 - 7 days
 ```
 
-`validate-plan.mjs` rejects a question with fewer than two options, with no `(recommended)` option
-or with more than one. The page gives each question an Other answer, so no option stands for it.
-A bullet under `## Open questions` outside a `###` question is prose and stays valid, but the page
-shows it as text with no options.
+`validate-plan.mjs` enforces the format. A bullet under `## Open questions` outside a `###`
+question is prose.
 
 Keep detail proportional to uncertainty and consequence. The plan holds decisions, acceptance, and
 boundaries. Implementation checks, verification commands, and review evidence belong in outcome

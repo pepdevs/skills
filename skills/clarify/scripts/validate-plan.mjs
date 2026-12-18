@@ -20,27 +20,27 @@ function openQuestions(text) {
 /** The longest option label, so a question's options read as a short list. */
 const LABEL_MAX = 40;
 
-/** Every `###` question under Open questions needs two options, one of them recommended, and an image per option when it changes the design. */
+/** Every `###` question under Open questions needs two options, one of them recommended, and a prototype link when it changes the design. */
 function checkQuestions(text) {
     const lines = openQuestions(text);
     if (!lines) return;
     const questions = [];
     for (const line of lines) {
         const heading = line.match(/^###\s+(.+?)\s*$/);
-        if (heading) questions.push({ title: heading[1], options: [], design: false });
+        if (heading) questions.push({ title: heading[1], options: [], design: false, prototype: false });
         else if (questions.length && /^changes the design\.\s*$/i.test(line.trim())) questions.at(-1).design = true;
+        else if (questions.length && /^prototype:\s*https?:\/\/\S+\s*$/i.test(line.trim())) questions.at(-1).prototype = true;
         else if (questions.length && /^(?:[-*]|\d+\.)\s+\S/.test(line)) questions.at(-1).options.push(line);
     }
-    for (const { title, options, design } of questions) {
+    for (const { title, options, design, prototype } of questions) {
         for (const option of options) {
-            const label = option.replace(/^(?:[-*]|\d+\.)\s+/, '').replace(/`[^`]+`\s*$/, '').replace(/\(recommended\)/i, '').trim();
+            const label = option.replace(/^(?:[-*]|\d+\.)\s+/, '').replace(/\(recommended\)/i, '').trim();
             if (label.length > LABEL_MAX) throw new Error(`option "${label}" of question "${title}" is ${label.length} characters; keep it to ${LABEL_MAX}`);
         }
         const recommended = options.filter((option) => /\(recommended\)/i.test(option)).length;
         if (options.length < 2) throw new Error(`question "${title}" needs at least two options`);
         if (recommended !== 1) throw new Error(`question "${title}" needs exactly one (recommended) option, found ${recommended}`);
-        const bare = options.filter((option) => !/`[^`]+\.(?:png|jpe?g|webp|svg)`\s*$/i.test(option)).length;
-        if (design && bare) throw new Error(`question "${title}" changes the design, so each option needs an image; ${bare} name none`);
+        if (design && !prototype) throw new Error(`question "${title}" changes the design, so it needs a "Prototype: <url>" line`);
     }
 }
 

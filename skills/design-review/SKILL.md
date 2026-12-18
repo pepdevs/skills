@@ -30,10 +30,10 @@ Write every title, description and prototype label with `writing-style`, Documen
 2. Find the frontend document: `docs/frontend.md`, or the file `SYSTEM.md` or `README.md` names
    for the web app. Note:
    - the screens and areas the app has;
-   - the picked screens: each screen with the options the operator picked and when. A proposal
-     builds on those picks and reverses one only when a later prompt or reason asks for it;
-   - the theme file and the font;
-   - the committed prototypes, or the plan views a pick links to.
+   - the theme file and the font.
+
+   The built screens hold the operator's picks. A proposal builds on them and reverses one only
+   when a later prompt or reason asks for it.
 3. Read the operator's prompts and note the requests about how a screen looks or works.
 
 A repository without a web app has no screens to review: file nothing and say so in the record.
@@ -58,8 +58,8 @@ Take each hand-off in the task's order before the critique.
 
 1. Read the idea's description and the operator's reason. The description states the problem,
    who has it and the outcome; the reason says what the operator wants to see.
-2. Choose the screen the idea changes, or a new screen where none fits. Read its picks and its
-   committed prototype.
+2. Choose the screen the idea changes, or a new screen where none fits. Read the idea's artifact
+   and the prototype it links, when one exists.
 3. Prototype it as in [Prototype](#prototype), with one switch per open choice the description
    leaves. Option A is the screen as built today, or the plainest arrangement for a new screen.
 4. Make its figure as in [Figure](#figure), and attach both to the idea as the task sets out.
@@ -126,8 +126,8 @@ The figure shows the change at a glance, before the operator reads the descripti
 - Set today and the proposal side by side: crop today's capture of the screen and the
   prototype's main state with each switch on the option the proposal argues for. Mark what
   changes with numbered pins or an outline in one colour. A research proposal sets the reference
-  beside the prototype instead of today's screen. A hand-off without a capture sets today's
-  committed prototype or the plainest option beside the proposal.
+  beside the prototype instead of today's screen. A hand-off without a capture sets the
+  plainest option beside the proposal.
 - Build it as one page in the notes directory that places those screenshots and the pins. No
   title, caption or explaining sentence: labels and pins only.
 - Render it at the desktop viewport. Raise the height when the crops need it.
