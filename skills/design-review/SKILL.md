@@ -9,8 +9,8 @@ You review the screens of one repository in a checkout of it, usually headless w
 answer. The task supplies the protocol: the notes directory, the past decisions with their
 reasons, the open proposals and the room for more, the ideas handed to you, the operator's
 prompts, how to file a proposal with its figure, prototype and references, and how to record the
-run. This skill says what to look at and how to propose a change. The runbook says how this
-repository's screens are captured.
+run. This skill says what to look at and how to propose a change. The repository's map says how
+its screens are captured.
 
 A run first prototypes every hand-off, then proposes one critique and one research proposal, as
 many as the task's room allows. With room for one, propose the kind that the newest decision is
@@ -36,19 +36,23 @@ its rules name.
 
 A repository without a web app has no screens to review: file nothing and say so in the record.
 
-## Runbook
+## Map
 
-The design runbook, `docs/runbooks/design.md`, lists the checks for this repository's screens:
-how to start, list, capture and stop the capture tool on invented data, the viewports, how to take
-a screenshot of a page, and the threshold that marks a capture as stuck.
+The repository's `AGENTS.md` names the command that prints its map and the command that lists
+every check with what it holds. Each slot of the map points at a file, a section or a command.
+This lead reads `screens`: how to start, list, capture and stop the capture tool on invented data,
+the viewports, how to take a screenshot of a page, and the threshold that marks a capture as
+stuck. It reads `terms` in place of `CONTEXT.md` when the map has it.
 
-1. Read the runbook. Use its checks for every capture and screenshot in this run.
-2. Judge each capture by the rules below.
-3. A check that no longer runs stays unrun: note it and go on with the halves that need no capture.
+1. Print the map. Use what `screens` points at for every capture and screenshot in this run.
+2. Run the check listing. A failing check on a screen is a finding for the record.
+3. Judge each capture by the rules below.
+4. A check that no longer runs stays unrun: note it and go on with the halves that need no capture.
 
-When the repository has no design runbook, or the runbook names no capture tool on invented data,
-propose the research proposal only, say so in the record, and file the runbook proposal in
-[Keep the runbook](#keep-the-runbook).
+A repository with a design runbook, `docs/runbooks/design.md`, and no map keeps it: read the
+runbook wherever this skill names the map, `screens` or the gate configuration. When the
+repository has neither, or neither names a capture tool on invented data, propose the research
+proposal only, say so in the record, and file the map proposal in [Keep the map](#keep-the-map).
 
 ## Hand-offs
 
@@ -66,11 +70,11 @@ A hand-off that fails stays handed off for the next run. Name it in the record a
 
 ## Critique
 
-1. Start the capture tool as the runbook says.
+1. Start the capture tool as `screens` says.
 2. List its scenarios and choose up to 6 that are ready, on the screens the prompts and reasons
    name. Without such a screen, choose screens that no pick covers.
-3. Capture them at the runbook's phone and desktop viewports into the notes directory. A capture
-   past the runbook's stuck threshold: stop it and record the half as failed.
+3. Capture them at the phone and desktop viewports `screens` names into the notes directory. A
+   capture past its stuck threshold: stop it and record the half as failed.
 4. Look at every captured image. Stop the capture tool.
 5. Choose one screen and one change. The change answers at least one of these, and the proposal
    names which:
@@ -91,7 +95,7 @@ A hand-off that fails stays handed off for the next run. Name it in the record a
 3. Skip a page behind a login, or behind a cookie or consent wall that hides the content. Never
    type credentials, accept terms or cookies, or fill a form. Click nothing beyond a close or
    Reject all button.
-4. Screenshot each page you use as the runbook says, at the desktop viewport. Look at each image
+4. Screenshot each page you use as `screens` says, at the desktop viewport. Look at each image
    and drop one that shows a login, a cookie wall, an error or a blank page.
 5. Choose one pattern the sources share, or one that one of them does well, that a screen of the
    app lacks. It answers at least one decision, prompt or pick, as a critique change does. Skip a
@@ -131,22 +135,24 @@ The figure shows the change at a glance, before the operator reads the descripti
 - Render it at the desktop viewport. Raise the height when the crops need it.
 - Look at it. Fix a blank crop, clipped text or a pin in the wrong place.
 
-## Keep the runbook
+## Keep the map
 
-The runbook is yours to keep current. File a proposal against `docs/runbooks/design.md`, within
-the task's room for the repository, when:
+The map and what `screens` points at are yours to keep current. Within the task's room for the
+repository, file a proposal against what `screens` points at when:
 
 - a capture or screenshot check fails to run, or its command no longer matches the repository;
 - a check has no threshold, such as a capture with no stuck time;
 - a screen the frontend document lists has no capture scenario.
 
+File it against the repository's gate configuration when a gate on the screens fails, and against
+the map when `screens` is missing or points at nothing.
+
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the repository has no design runbook, file one proposal that drafts it from the repository's
-own documents, its frontend and verification documents first: one entry per check above, each with
-what it does, a command the repository supports, its threshold and each entry's source file.
-Point at the document that already owns a command instead of copying it.
+When the repository has neither a map nor a runbook, file one proposal that declares the map's
+`screens` slot, pointing at the file, section or command of the repository's own documents that
+already holds each check above, its frontend and verification documents first.
 
 ## Write the proposal
 
