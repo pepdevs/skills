@@ -83,7 +83,7 @@ These integrations and their authentication belong to the consumer's environment
 
 ```sh
 node scripts/check.mjs
-npm install && npm run setup && npm run check
+git config core.hooksPath .githooks
 ```
 
 `scripts/check.mjs` is one offline check of skill names, descriptions, front matter that parses as the
@@ -92,10 +92,10 @@ listed host, provider, service or tool (a lead reads its commands from the runbo
 runs on), and that no skill file names a home path or a repository of this repository's GitHub owner.
 CI runs it on pull requests and pushes to `main`.
 
-`npm run setup` points `core.hooksPath` at `.githooks`. `.githooks/pre-push` then runs the git rules
-and `npm run check`, which adds `baseline check` from the private `@pepdevs/baseline` dev dependency,
-so CI does not run it. This repository publishes installable skills and their resources; machine
-deployment and migration tooling stay outside its published tree.
+`git config core.hooksPath .githooks` turns on `.githooks/pre-push`, which runs the git rules,
+`baseline check` and `scripts/check.mjs`. Baseline runs from the machine install at the version
+`.baseline-version` names, so CI runs only `scripts/check.mjs`. This repository publishes installable
+skills and their resources; machine deployment and migration tooling stay outside its published tree.
 
 [AGENTS.md](AGENTS.md) defines editing rules. `LICENSE` and `NOTICE.md` record licensing and
 attribution.

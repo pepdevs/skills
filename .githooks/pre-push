@@ -1,3 +1,4 @@
 #!/bin/sh
-npm exec --no -- baseline gate --hook || exit 1
-exec npm run -s check
+baseline gate --hook || exit 1
+baseline check || exit 1
+exec node scripts/check.mjs
