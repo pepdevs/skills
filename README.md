@@ -83,15 +83,22 @@ These integrations and their authentication belong to the consumer's environment
 
 ```sh
 node scripts/check.mjs
-git config core.hooksPath .githooks
+npm install && npm run setup && npm run check
 ```
 
-One offline check validates skill names, descriptions, front matter YAML, companion declarations,
-portable local resource links, and that a lead skill names no listed host, provider, service or
-tool: a lead reads its commands from the runbook of the repository it runs on. CI runs the same command, and `.githooks/pre-push` runs it before every push. This repository contains installable skills and their
-resources; machine deployment and migration tooling stay outside its published tree.
+`scripts/check.mjs` is one offline check of skill names, descriptions, front matter that parses as the
+YAML installers read, companion declarations, portable local resource links, that a lead skill names no
+listed host, provider, service or tool (a lead reads its commands from the runbook of the repository it
+runs on), and that no skill file names a home path or a repository of this repository's GitHub owner.
+CI runs it on pull requests and pushes to `main`.
 
-[AGENTS.md](AGENTS.md) defines editing rules; [SYSTEM.md](SYSTEM.md) maps the files.
+`npm run setup` points `core.hooksPath` at `.githooks`. `.githooks/pre-push` then runs the git rules
+and `npm run check`, which adds `baseline check` from the private `@pepdevs/baseline` dev dependency,
+so CI does not run it. This repository publishes installable skills and their resources; machine
+deployment and migration tooling stay outside its published tree.
+
+[AGENTS.md](AGENTS.md) defines editing rules. `LICENSE` and `NOTICE.md` record licensing and
+attribution.
 
 ## License
 
