@@ -7,7 +7,6 @@ description: Stress-test a draft plan in the repository's plan inbox or a plan P
 
 Take a draft plan and the revision to review: a plan in the repository's plan inbox, or a plan PR.
 Own the review, evidence-supported plan corrections, and publication.
-Apply `writing-style` to the plan changes, review, PR updates, and comments.
 
 **With a plan inbox.** The plan inbox, when the repository has one, holds draft plans as numbered
 revisions. Its README gives the exact syntax of its commands. Run its open command with the plan
@@ -45,7 +44,7 @@ Keep comparisons proportional to uncertainty and impact. Preserve a justified ap
 ## Revise and publish
 
 Put corrections supported by repository evidence in the plan files: with a plan inbox, the files
-its open command printed; without one, the plan branch, committed with `git`.
+its open command printed; without one, a commit on the plan branch.
 Change only the plan's decisions, acceptance, and boundaries, following the plan contract in the
 installed `clarify` skill's `references/plan-file.md`. State each correction in the plan in one or two
 sentences. Keep each acceptance item's one-line check, such as "Checked by a table test" or the

@@ -1,7 +1,6 @@
 # Plan contract
 
-Apply `writing-style` to the plan. Use the structure below to capture the shared understanding for
-readers who did not attend the interview.
+Use the structure below to capture the shared understanding for readers who did not attend the interview.
 
 ## Location and metadata
 

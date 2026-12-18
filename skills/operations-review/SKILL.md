@@ -1,6 +1,6 @@
 ---
 name: operations-review
-description: Operations review of a running system. Runs the read-only checks of the operations runbook in the system's infrastructure repository and judges them, records a status of findings on failed or late schedules, stopped collectors and restarts, backup age and size, coverage and restore drills, capacity per app, app speed and errors, and costs, and proposes each fix in the repository that owns it, the runbook included. Use when a task asks to run the operations lead or for an operations review of a host.
+description: Operations review of a running system. Use when a task asks to run the operations lead or for an operations review of a host.
 ---
 
 # Operations review
@@ -14,8 +14,6 @@ The checkout states the system: read every host fact from it, and assume none. E
 from the runbook's read-only checks and from reading the checkout. Change nothing anywhere: no
 privileged command, no restart, no deploy, no configuration apply, no file write on a host, no
 commit. Write notes, check output and the status to the notes directory.
-
-Write every title and label with `writing-style`, Documentation register.
 
 ## Read the checkout
 

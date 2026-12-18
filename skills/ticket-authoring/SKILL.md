@@ -8,8 +8,7 @@ description: 'Tickets: write, decompose, review, or update tracked work, accepta
 A ticket states one problem, why it matters, and the observable outcomes that define done. The
 tracker stores the ticket. It does not define the writing model.
 
-This skill owns ticket structure, acceptance criteria, and comment semantics. `writing-style`
-owns the prose. `git` owns branch, commit, and pull-request conventions.
+This skill owns ticket structure, acceptance criteria, and comment semantics.
 
 ## Route the task
 

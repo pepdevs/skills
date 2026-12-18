@@ -88,3 +88,17 @@ Decide first whether the screen belongs to an app or a page.
   (1280x800), in light and dark, on the URL and state the operator uses.
 - Say which window size a change targets, and check the others did not move.
 - After a release, check the change on production before reporting it live.
+
+## Interface text
+
+- A reader learns a screen from its layout. Write no subtitles, notes, hints, captions or legend
+  lines that explain a chart or control.
+- Keep errors, empty states, field formats and warnings before a destructive action.
+- Put a chart legend behind a control that opens it.
+- When the operator asks to remove one such text, remove every text of that kind in the app.
+
+## Local web apps
+
+- Serve a checkout's dev server on the same port every time, and give the URL in the final reply.
+- In development, a route accepts `?view=phone`, `?view=tablet` or `?view=full` and shows that
+  window size.

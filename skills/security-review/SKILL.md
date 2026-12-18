@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Security review of one repository, one area per run in rotation. Reads the repository's security runbook and reviews application code, secrets and privacy, dependencies and supply chain, or exposure of the running system, judges each candidate by the trust boundary it crosses, files a proposal for each confirmed finding with its affected resource and smallest fix, and keeps the repository's runbook current through proposals. Use when a task asks to run the security lead or for a security review of a repository.
+description: Security review of one repository, one area per run. Use when a task asks to run the security lead or for a security review of a repository.
 ---
 
 # Security review
@@ -22,8 +22,6 @@ Run target code only under the `security-audit` skill's execution safety rules: 
 sandbox with no external network, an empty environment, a read-only target, and low limits. When
 the sandbox cannot be enforced, run nothing and note the check as unrun. Probe no deployed
 endpoint, external service or other person's data. Use invented principals and secrets.
-
-Write every title and label with `writing-style`, Documentation register.
 
 ## Read the repository
 

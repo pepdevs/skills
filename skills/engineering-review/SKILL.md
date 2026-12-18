@@ -1,6 +1,6 @@
 ---
 name: engineering-review
-description: Engineering review of one repository. Runs the checks of the repository's engineering runbook for four concerns (gates and revisit rules, code structure, dependencies, and triage of its open ideas), judges them by the repository's own rules, then proposes the two with the largest measured problem, each with evidence, a change sketch and a figure, and keeps the runbook current through proposals. Use when a task asks to run the engineering lead or for an engineering review of a repository.
+description: Engineering review of one repository. Use when a task asks to run the engineering lead or for an engineering review of a repository.
 ---
 
 # Engineering review
@@ -14,8 +14,6 @@ The repository is the boundary. Evidence comes from its files, its history, its 
 requests and the idea list. Runtime evidence from production hosts, logs or collectors is out of
 scope. Change no code, commit nothing, open no pull request and write to no database. Write notes,
 check output and figures to the notes directory.
-
-Write every title, description and figure label with `writing-style`, Documentation register.
 
 ## Read the repository
 
