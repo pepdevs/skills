@@ -17,9 +17,9 @@ commit. Write notes, check output and the status to the notes directory.
 
 ## Read the checkout
 
-1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root.
+1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root.
 2. Read the inventory: the hosts, the apps with their services, health paths and databases.
-3. From `SYSTEM.md`, list the scheduled jobs the repository installs with their purpose and
+3. From `README.md`, list the scheduled jobs the repository installs with their purpose and
    schedule, the backup jobs with their times and destinations, the alerting path, and every
    threshold it states, with the file and line that state it.
 4. Use the app names the inventory gives. A finding about the host itself or about no single app
@@ -32,7 +32,7 @@ area: what each measures, its read-only command, its threshold and the source of
 
 1. Read the runbook. Run every check it lists, and only those, from where it says to run them.
 2. Save each check's output to the notes directory.
-3. Judge each result by the area's rules below and the threshold the runbook or `SYSTEM.md`
+3. Judge each result by the area's rules below and the threshold the runbook or `README.md`
    states.
 4. A check that asks for a password, fails with a permission error or no longer runs stays
    unrun: record the gap as a `warning` finding and go on.
@@ -107,7 +107,7 @@ run, so the operator and the next run see it as the same problem.
 
 A broken or warning finding whose fix is a change to a repository gets a proposal in the
 repository that owns the change, when the task lists that repository. Pick the owner from the
-checkouts' `SYSTEM.md` files:
+checkouts' `README.md` files:
 
 - Host configuration, scheduled jobs, backups, drills and capacity limits: the infrastructure
   repository.
@@ -126,7 +126,7 @@ The runbook is yours to keep current. File a proposal against `docs/runbooks/ope
 the infrastructure repository and within its room, when:
 
 - a check fails to run, or its command no longer matches the system;
-- a check has no threshold, or its threshold disagrees with `SYSTEM.md`;
+- a check has no threshold, or its threshold disagrees with `README.md`;
 - an app, scheduled job, backup or paid service in the checkout has no check.
 
 The proposal names the entry, the evidence and the entry's new text: what it measures, the

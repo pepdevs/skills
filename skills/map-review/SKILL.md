@@ -23,7 +23,7 @@ Write every title, description and figure label in the terms the repository's `C
 
 ## Read the repository
 
-1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root. Note the content
+1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root. Note the content
    fields, the rule that marks an opinion, and any rule on what the map holds and leaves out.
 2. Read the map runbook, `docs/runbooks/map.md`. It lists the slices with the files each covers,
    the sources to read, the market signals check, and the checks with their thresholds.
@@ -31,7 +31,7 @@ Write every title, description and figure label in the terms the repository's `C
    the threshold the runbook states.
 
 When the repository has no map runbook, take the slice the task names from the content folders
-`SYSTEM.md` describes, read the sources each file already cites, say so in the record, and file
+`README.md` describes, read the sources each file already cites, say so in the record, and file
 the runbook proposal in [Keep the runbook](#keep-the-runbook).
 
 ## List the claims of the slice

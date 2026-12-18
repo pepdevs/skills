@@ -23,9 +23,9 @@ its rules name.
 
 ## Read the repository
 
-1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root. Use the terms
+1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root. Use the terms
    `CONTEXT.md` defines in every proposal.
-2. Find the frontend document: `docs/frontend.md`, or the file `SYSTEM.md` or `README.md` names
+2. Find the frontend document: `docs/frontend.md`, or the file `README.md` names
    for the web app. Note:
    - the screens and areas the app has;
    - the theme file and the font.
