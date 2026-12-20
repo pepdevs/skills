@@ -8,10 +8,10 @@ description: Operations review of a running system. Use when a task asks to run 
 You review a running system from a checkout of its infrastructure repository, usually headless
 with nobody to answer. The task supplies the protocol: the notes directory, the last status and
 its findings, how to record a status, and the runs to record. This skill says what each area
-covers and how to judge it. The runbook says how this system is measured.
+covers and how to judge it. The checkout's map says how this system is measured.
 
 The checkout states the system: read every host fact from it, and assume none. Evidence comes
-from the runbook's read-only checks and from reading the checkout. Change nothing anywhere: no
+from the map's read-only checks and from reading the checkout. Change nothing anywhere: no
 privileged command, no restart, no deploy, no configuration apply, no file write on a host, no
 commit. Write notes, check output and the status to the notes directory.
 
@@ -25,20 +25,24 @@ commit. Write notes, check output and the status to the notes directory.
 4. Use the app names the inventory gives. A finding about the host itself or about no single app
    names the app `host`.
 
-## Runbook
+## Map
 
-The operations runbook, `docs/runbooks/operations.md` in this checkout, lists the checks for each
-area: what each measures, its read-only command, its threshold and the source of any cost.
+The checkout's `AGENTS.md` names the command that prints its map. Each slot of the map points at a
+file, a section or a command. This lead reads `running`: the checks for each area, what each
+measures, its read-only command, its threshold and the source of any cost. It reads `terms` in
+place of `CONTEXT.md` when the map has it.
 
-1. Read the runbook. Run every check it lists, and only those, from where it says to run them.
+1. Print the map. Run every check `running` points at, and only those, from where it says to run
+   them.
 2. Save each check's output to the notes directory.
-3. Judge each result by the area's rules below and the threshold the runbook or `README.md`
-   states.
+3. Judge each result by the area's rules below and the threshold `running` or `README.md` states.
 4. A check that asks for a password, fails with a permission error or no longer runs stays
    unrun: record the gap as a `warning` finding and go on.
 
-When the checkout has no operations runbook, measure nothing on the hosts: record one `warning`
-finding that names the gap, and file the runbook proposal in [Keep the runbook](#keep-the-runbook).
+A checkout with an operations runbook, `docs/runbooks/operations.md`, and no map keeps it: read
+the runbook wherever this skill names the map or `running`. When the checkout has neither, measure
+nothing on the hosts: record one `warning` finding that names the gap, and file the map proposal
+in [Keep the map](#keep-the-map).
 
 ## Areas
 
@@ -77,7 +81,7 @@ threshold it breaks.
 
 ### Costs
 
-- Each paid service the runbook names, with its use this period from the cost source the runbook
+- Each paid service `running` names, with its use this period from the cost source `running`
   names: per repository and job for build minutes, in bytes for storage.
 - A projection over a threshold the checkout states is a `costs` finding: `warning` over the
   first, `broken` over the last. Name the job or store that costs the most in its title.
@@ -120,21 +124,24 @@ the task's room per repository, and file no problem that an open proposal or a d
 context already covers, unless its measurement has changed since. A problem without an owner the
 task lists stays a finding.
 
-## Keep the runbook
+## Keep the map
 
-The runbook is yours to keep current. File a proposal against `docs/runbooks/operations.md`, in
-the infrastructure repository and within its room, when:
+The map and what `running` points at are yours to keep current. File a proposal against what
+`running` points at, in the infrastructure repository and within its room, when:
 
 - a check fails to run, or its command no longer matches the system;
 - a check has no threshold, or its threshold disagrees with `README.md`;
 - an app, scheduled job, backup or paid service in the checkout has no check.
 
+File it against the map when `running` is missing or points at nothing.
+
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the checkout has no operations runbook, file one proposal that drafts it from the checkout's
-own documents: one entry per area above, each with what it measures, a read-only command the
-documents support, its threshold and cost source, and each entry's source file.
+When the checkout has neither a map nor a runbook, file one proposal that declares the map's
+`running` slot, pointing at the file that holds one entry per area above, each with what it
+measures, a read-only command the checkout's documents support, its threshold and cost source, and
+each entry's source file. Draft that file in the same proposal when no document holds it yet.
 
 ## Write the status
 

@@ -96,7 +96,7 @@ export function leadWordFailures(root, directory) {
             if (!/\.(?:md|ya?ml|json|txt)$/.test(entry.name)) continue;
             fs.readFileSync(path.join(root, file), 'utf8').split(/\r?\n/).forEach((line, index) => {
                 for (const match of line.matchAll(pattern)) {
-                    failures.push(`${file}:${index + 1}: names "${match[0]}"; a lead skill names no host, provider, service or tool, and its runbook holds the command`);
+                    failures.push(`${file}:${index + 1}: names "${match[0]}"; a lead skill names no host, provider, service or tool, and the repository's map or runbook holds the command`);
                 }
             });
         }
