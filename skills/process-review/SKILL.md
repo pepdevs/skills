@@ -101,7 +101,7 @@ without household figures, merchants or people's names.
 ## Keep the documents
 
 Agents work from each repository's documents, so documentation is process work. Hold each
-repository's documents to one owner for each fact, as its README or `SYSTEM.md` maps them:
+repository's documents to one owner for each fact, as its README maps them:
 
 1. **Two owners.** A fact written in two places, such as a command in both a runbook and the
    README, or a rule in both a runbook and `AGENTS.md`. Propose the one owner, the copy to remove

@@ -24,7 +24,7 @@ endpoint, external service or other person's data. Use invented principals and s
 
 ## Read the repository
 
-1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root.
+1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root.
 2. Print the map: the repository's `AGENTS.md` names the command that prints it and the command
    that lists every check with what it holds. Each slot points at a file, a section or a command.
    Read what `boundaries` points at: the routes, the trust boundaries, where secrets live and who

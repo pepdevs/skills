@@ -36,7 +36,7 @@ Write with no marketing tone.
 ## Read the repository
 
 1. The vision page, when it exists: its sections and each item of Jobs next.
-2. `README.md`, `CONTEXT.md` and `SYSTEM.md`, and `POLICIES.md` with the privacy policy when they
+2. `README.md` and `CONTEXT.md`, and `POLICIES.md` with the privacy policy when they
    exist. Use the terms `CONTEXT.md` defines.
 3. The use cases, such as `docs/use-cases.md`: their groups and the first lines of each one. Sort
    what the repository does today into the areas its README or navigation names.

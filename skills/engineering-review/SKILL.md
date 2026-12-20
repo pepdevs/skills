@@ -17,7 +17,7 @@ check output and figures to the notes directory.
 
 ## Read the repository
 
-1. Read `AGENTS.md`, `SYSTEM.md`, `CONTEXT.md` and `README.md` at the root, and each `AGENTS.md`
+1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root, and each `AGENTS.md`
    in a folder a concern touches.
 2. Note the check and its tiers, the hooks and the hosted workflows, and each budget the
    repository states, with the file and line that state it.
@@ -39,7 +39,7 @@ This lead reads `checks` and `owners`, and `terms` in place of `CONTEXT.md` when
 
 A repository with an engineering runbook, `docs/runbooks/engineering.md`, and no map is measured
 from the runbook: read it wherever this skill names the map, a slot or the gate configuration.
-A repository with neither is measured from what its `AGENTS.md`, `SYSTEM.md` and `README.md`
+A repository with neither is measured from what its `AGENTS.md` and `README.md`
 state: say so in the record, and file the map proposal in [Keep the map](#keep-the-map).
 
 ## Concerns
@@ -62,7 +62,7 @@ check's threshold, a flaky test or workflow, or a revisit condition that holds.
 
 ### Code structure
 
-Duplicated code, module size per file and per folder `SYSTEM.md` names, churn hot spots and files
+Duplicated code, module size per file and per folder `README.md` names, churn hot spots and files
 changed together over 90 days, and architecture exceptions: allow lists and inline suppressions,
 compared with 90 days ago.
 

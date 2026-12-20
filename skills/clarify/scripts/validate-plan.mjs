@@ -8,7 +8,6 @@ function isoDate(date, message) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date) throw new Error(message);
 }
 
-/** The text of the `## Open questions` section, or null when the plan has none. */
 function openQuestions(text) {
     const lines = text.split(/\r?\n/);
     const start = lines.findIndex((line) => /^##\s+open questions\s*$/i.test(line));
@@ -17,10 +16,8 @@ function openQuestions(text) {
     return lines.slice(start + 1, end < 0 ? undefined : end);
 }
 
-/** The longest option label, so a question's options read as a short list. */
 const LABEL_MAX = 40;
 
-/** Every `###` question under Open questions needs two options, one of them recommended, and a prototype link when it changes the design. */
 function checkQuestions(text) {
     const lines = openQuestions(text);
     if (!lines) return;
@@ -61,7 +58,6 @@ export function parsePlan(body) {
     if (plan.plan_schema !== '1' || !uuid.test(plan.plan_id ?? '')) throw new Error('invalid plan identity');
     if (!['drafted', 'confirmed', 'superseded', 'implemented'].includes(plan.status)) throw new Error('invalid plan status');
     if (plan.status === 'implemented') {
-        // Work can land before confirmation, so an implemented plan keeps whatever confirmation it had.
         if (plan.confirmed_at !== null) isoDate(plan.confirmed_at, 'confirmed plan needs a valid ISO date');
         isoDate(plan.implemented_at, 'implemented plan needs a valid ISO date');
         if (plan.superseded_by !== null) throw new Error('implemented plan cannot name a replacement');
