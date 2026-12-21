@@ -9,8 +9,8 @@ You review one slice of a map in a checkout of its repository, usually headless 
 answer. The task supplies the protocol: the slice of this run, the past decisions with their
 reasons, the open proposals, the record limits, how to file a proposal with its figure, and how
 to record the run. This skill says how to challenge a claim and when evidence is enough to change
-it. The runbook names the slices, the sources, the market signals check and the checks with their
-thresholds.
+it. The review list, which the repository's `checks` slot leads to, names the slices, the sources,
+the market signals check and the checks with their thresholds.
 
 The repository is read-only to you. Change no file, commit nothing and open no pull request: every
 change to the map reaches it as a proposal. Write notes, page extracts and figures to the
@@ -24,21 +24,24 @@ Write every title, description and figure label in the terms the repository's `C
 ## Read the repository
 
 1. Read `AGENTS.md`, `CONTEXT.md` and `README.md` at the root. Note the content
-   fields, the rule that marks an opinion, and any rule on what the map holds and leaves out.
-2. Read the map runbook, `docs/runbooks/map.md`. It lists the slices with the files each covers,
-   the sources to read, the market signals check, and the checks with their thresholds.
-3. Run every check the runbook lists. Save each output to the working directory, and judge it by
-   the threshold the runbook states.
+   fields, the rule that marks an opinion, any rule on what the map holds and leaves out, and how
+   the repository settles sources that disagree.
+2. Print the repository's slots with the command its `AGENTS.md` names. Each slot points at a file,
+   a section or a command, and this lead reads `checks`. Follow what `checks` points at, and the
+   document it links for a review, to the review list: the slices with the files each covers, the
+   sources to read, the market signals check, and the checks with their thresholds.
+3. Run every check the review list holds. Save each output to the working directory, and judge it
+   by the threshold the list states.
 
-When the repository has no map runbook, take the slice the task names from the content folders
-`README.md` describes, read the sources each file already cites, say so in the record, and file
-the runbook proposal in [Keep the runbook](#keep-the-runbook).
+When `checks` is missing or leads to no review list, take the slice the task names from the
+content folders `README.md` describes, read the sources each file already cites, say so in the
+record, and file the proposal in [Keep the review list](#keep-the-review-list).
 
 ## List the claims of the slice
 
 The task names one slice. Review only its files: the rotation reaches the others in later runs.
 
-1. List every content file the runbook assigns to the slice.
+1. List every content file the review list assigns to the slice.
 2. Split each file into claims: one per field that asserts something, such as a description, each
    skill, a habit, a sign, a verdict, a reason, a dimension's steps or an item's place on them.
 3. Note beside each claim its file, its field, its sources with their dates, and whether the file
@@ -49,15 +52,15 @@ The task names one slice. Review only its files: the rotation reaches the others
 
 ## Research
 
-Gather evidence published since the lead's last run on this slice, or within the runbook's
-lookback on the first run.
+Gather evidence published since the lead's last run on this slice, or within the review
+list's lookback on the first run.
 
-1. Read each source the runbook lists: release notes, documentation changelogs and practitioner
+1. Read each source the review list names: release notes, documentation changelogs and practitioner
    writing. Note every entry that bears on a claim of the slice or on something the map lacks.
-2. Run the runbook's market signals check. Compare the capabilities it reports, their shares and
+2. Run the review list's market signals check. Compare the capabilities it reports, their shares and
    their trend over the months, with the skills of the slice.
-3. Reopen each source the slice cites that is older than the runbook's age threshold. Confirm the
-   page still answers and still says what the claim needs.
+3. Reopen each source the slice cites that is older than the review list's age threshold. Confirm
+   the page still answers and still says what the claim needs.
 4. Search beyond the list only to confirm or refute one named claim.
 
 For each piece of evidence, record its https address, title, author or publisher, publication
@@ -105,10 +108,10 @@ Judge the evidence by these rules:
    rejects.
 3. File the highest scores, at most the room the task gives. A score of 0 files nothing.
 
-## Keep the runbook
+## Keep the review list
 
-The runbook is yours to keep current. File a proposal against `docs/runbooks/map.md`, within the
-task's room, when:
+The review list is yours to keep current. File a proposal against the document that holds it,
+within the task's room, when:
 
 - a source no longer answers or has moved;
 - the run cited a source outside the list in two or more proposals, so it belongs on the list;
@@ -117,9 +120,10 @@ task's room, when:
 
 The proposal names the entry, the evidence and the entry's new text.
 
-When the repository has no map runbook, file one proposal that drafts it from the repository's own
-documents: the slices with the files each covers, a starting source list, the market signals check
-if the repository's documents name one, and the checks with their thresholds.
+When `checks` is missing or leads to no review list, file one proposal that declares the slot and
+drafts the list where it points, from the repository's own documents: the slices with the files
+each covers, a starting source list, the market signals check if the repository's documents name
+one, and the checks with their thresholds.
 
 ## Write the proposal
 
@@ -153,8 +157,8 @@ Draw one figure per proposal from its evidence, so the operator sees the case fi
 ## Record the run
 
 Record the run as the task sets out. The reason names the slice, the number of claims checked with
-how many hold, the sources read, and each runbook check that failed, within the record limit the
-task gives.
+how many hold, the sources read, and each check of the review list that failed, within the record
+limit the task gives.
 
 ## Publish the artifact
 

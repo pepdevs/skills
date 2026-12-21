@@ -34,10 +34,8 @@ endpoint, external service or other person's data. Use invented principals and s
 4. List the principals (people, other apps, anyone who can reach the network), the resources they
    can reach, and each point where input enters. Use the terms `CONTEXT.md` defines.
 
-A repository with a security runbook, `docs/runbooks/security.md`, and no map keeps it: read the
-runbook wherever this skill names the map, a slot or the gate configuration. When the repository
-has neither, review the area from what the documents state, say so in the record, and file the map
-proposal in [Keep the map](#keep-the-map).
+When the repository has no map, review the area from what the documents state, say so in the
+record, and file the map proposal in [Keep the map](#keep-the-map).
 
 ## Area of this run
 
@@ -156,7 +154,7 @@ points at nothing.
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the repository has neither a map nor a runbook, file one proposal that declares the map's
+When the repository has no map, file one proposal that declares the map's
 `boundaries` and `checks` slots, pointing at the file, section or command of the repository's own
 documents that already holds the principals and boundaries, the routes with their protection, the
 secret locations, and the read-only checks of each area.

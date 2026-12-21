@@ -103,15 +103,15 @@ without household figures, merchants or people's names.
 Agents work from each repository's documents, so documentation is process work. Hold each
 repository's documents to one owner for each fact, as its README maps them:
 
-1. **Two owners.** A fact written in two places, such as a command in both a runbook and the
-   README, or a rule in both a runbook and `AGENTS.md`. Propose the one owner, the copy to remove
-   and the pointer that replaces it.
+1. **Two owners.** A fact written in two places, such as a command in both the README and a
+   document a map slot points at, or a rule in both the README and `AGENTS.md`. Propose the one
+   owner, the copy to remove and the pointer that replaces it.
 2. **A missing document.** Content held in a document the map does not name as its owner.
    Propose the document that owns it.
 3. **Drift.** A document that no longer matches the code it describes, such as a command that no
    longer exists. Propose the corrected text.
 
-A lead keeps the content of its own runbook: propose only where a fact lives.
+A lead keeps the content its map slots point at: propose only where a fact lives.
 
 ## Allow rules
 
