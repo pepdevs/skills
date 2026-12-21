@@ -52,7 +52,7 @@ The installer fetches that revision; updating the revision is a separate decisio
 | `map-review` | Challenge one slice of a map of claims against current public evidence, and propose each change with its sources |
 | `operations-review` | Read a running host's schedules, backups, capacity and app health read-only, and record a status of what broke |
 | `process-review` | Label the operator's prompts, find the rules they repeat and propose each one in the file every agent reads |
-| `product-review` | Keep a repository's vision page and propose briefs against it |
+| `product-review` | Read what a repository does and what its operator asks for, and propose briefs for the gaps |
 | `security-review` | Review one security area of a repository per run, judge each finding by the trust boundary it crosses, and propose the confirmed ones without a replayable reproduction |
 | `ticket-authoring` | Write tracker-independent tickets, criteria, and comments |
 | `ui` | Pick a web app's look by eye on a prototype, then build the screen to match it |
