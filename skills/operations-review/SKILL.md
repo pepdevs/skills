@@ -39,10 +39,8 @@ place of `CONTEXT.md` when the map has it.
 4. A check that asks for a password, fails with a permission error or no longer runs stays
    unrun: record the gap as a `warning` finding and go on.
 
-A checkout with an operations runbook, `docs/runbooks/operations.md`, and no map keeps it: read
-the runbook wherever this skill names the map or `running`. When the checkout has neither, measure
-nothing on the hosts: record one `warning` finding that names the gap, and file the map proposal
-in [Keep the map](#keep-the-map).
+When the checkout has no map, measure nothing on the hosts: record one `warning` finding that
+names the gap, and file the map proposal in [Keep the map](#keep-the-map).
 
 ## Areas
 
@@ -138,7 +136,7 @@ File it against the map when `running` is missing or points at nothing.
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the checkout has neither a map nor a runbook, file one proposal that declares the map's
+When the checkout has no map, file one proposal that declares the map's
 `running` slot, pointing at the file that holds one entry per area above, each with what it
 measures, a read-only command the checkout's documents support, its threshold and cost source, and
 each entry's source file. Draft that file in the same proposal when no document holds it yet.

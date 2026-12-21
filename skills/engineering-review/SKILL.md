@@ -37,10 +37,8 @@ This lead reads `checks` and `owners`, and `terms` in place of `CONTEXT.md` when
 4. A check that needs a service the checkout lacks, or no longer runs, stays unrun: note it and go
    on.
 
-A repository with an engineering runbook, `docs/runbooks/engineering.md`, and no map is measured
-from the runbook: read it wherever this skill names the map, a slot or the gate configuration.
-A repository with neither is measured from what its `AGENTS.md` and `README.md`
-state: say so in the record, and file the map proposal in [Keep the map](#keep-the-map).
+A repository with no map is measured from what its `AGENTS.md` and `README.md` state: say so in
+the record, and file the map proposal in [Keep the map](#keep-the-map).
 
 ## Concerns
 
@@ -131,7 +129,7 @@ File it against the map when `checks` or `owners` is missing or points at nothin
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the repository has neither a map nor a runbook, file one proposal that declares the map's
+When the repository has no map, file one proposal that declares the map's
 `checks` and `owners` slots, each pointing at the file, section or command of the repository's own
 documents and scripts that already holds it.
 

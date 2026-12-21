@@ -59,11 +59,8 @@ it.
 3. A check that no longer runs stays unrun: note it, and push no vision page that skipped a
    document or privacy check.
 
-A repository with a product runbook, `docs/runbooks/product.md`, and no map keeps it: read the
-runbook wherever this skill names the map, a slot or the gate configuration, run each check it
-lists at the step that needs it, and list pull requests and render figures as it says.
-When the repository has neither, use the checks its `AGENTS.md` and `README.md` name, say so in
-the record, and file the map proposal in [Keep the map](#keep-the-map).
+When the repository has no map, use the checks its `AGENTS.md` and `README.md` name, say so in the
+record, and file the map proposal in [Keep the map](#keep-the-map).
 
 ## Read the users' context
 
@@ -134,7 +131,7 @@ this pull request, the order of Jobs next in one line each, and the evidence sou
 
 1. Run the [Privacy check](#privacy-check) on the vision page and fix what it finds.
 2. Install dependencies the way the repository says when they are missing.
-3. Run the document and privacy checks the check listing or runbook names, and fix what fails.
+3. Run the document and privacy checks the check listing names, and fix what fails.
 4. Commit only the vision page on a new branch with the given commit message.
 5. Push the branch. When a hook fails, fix the cause, commit and push again. Never bypass a hook.
 6. Run the Privacy check on `<notes>/pr.md`, then open the pull request as a draft against the
@@ -232,7 +229,7 @@ File it against the map when `vision` or `terms` is missing or points at nothing
 The proposal names the entry, the evidence and the entry's new text: what it measures, the
 read-only command, its threshold and the source of any cost.
 
-When the repository has neither a map nor a runbook, file one proposal that declares the map's
+When the repository has no map, file one proposal that declares the map's
 `vision` and `terms` slots, pointing at the vision page and at the file that defines the
 repository's terms.
 
