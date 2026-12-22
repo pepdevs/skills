@@ -1,3 +1,0 @@
-interface:
-  display_name: "Product review"
-  short_description: "Review a repository from its code and propose briefs"

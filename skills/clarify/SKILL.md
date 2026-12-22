@@ -43,9 +43,8 @@ While the plan is drafted, link the plan on the PR branch, without a commit SHA,
 revision push needs no PR edit. The full commit SHA enters the PR at confirmation. Read the remote PR
 back and verify its plan link. Report its URL and unresolved choices.
 
-Either way, highlight decisions needing review and unresolved choices, and link critique findings
-when available. Keep detailed design in the plan.
-`critique` can review this proposal independently. Clarify itself launches no critic.
+Either way, highlight decisions needing review and unresolved choices.
+Keep detailed design in the plan.
 
 ## Draw a design choice
 
