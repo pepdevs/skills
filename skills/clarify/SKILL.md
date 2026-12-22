@@ -49,8 +49,8 @@ when available. Keep detailed design in the plan.
 
 ## Draw a design choice
 
-On the plan PR path, draw each open question that changes a screen as a prototype with the `ui`
-skill, publish it as a private page, and link it from the question and the PR body. The plan file
+On the plan PR path, draw each open question that changes a screen as a prototype that
+shows its options, publish it as a private page, and link it from the question and the PR body. The plan file
 is the only file the PR commits: the prototype lives at its page.
 
 ## Put the questions in the plan
