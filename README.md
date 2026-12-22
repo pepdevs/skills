@@ -1,17 +1,10 @@
 # Skills
 
-Agent skills for planning, plan review, reviews of a repository, tickets and UI. Each directory
+Agent skills for planning, plan review, reviews of a repository and tickets. Each directory
 under `skills/` is an installable skill with its own resources.
 
 A change starts in `clarify`, which interviews for a plan and publishes it as an idea's artifact in an
-idea inbox that records artifacts, or as a pull request. `critique` reviews that plan in the same place before you confirm it. The build then follows `ui`
-for each screen.
-
-`ui` has the agent draw each screen as a static page with a switch per open choice, so you pick the
-look by eye before the build. Its scaffold is
-[skills/ui/assets/prototype.html](skills/ui/assets/prototype.html):
-
-<img src="skills/ui/assets/prototype.png" alt="A phone-width orders screen under switches for layout, ground, primary colour, density, radius, device and theme" width="320">
+idea inbox that records artifacts, or as a pull request. `critique` reviews that plan in the same place before you confirm it.
 
 ## Install
 
@@ -55,8 +48,6 @@ The installer fetches that revision; updating the revision is a separate decisio
 | `product-review` | Read what a repository does and what its operator asks for, and propose briefs for the gaps |
 | `security-review` | Review one security area of a repository per run, judge each finding by the trust boundary it crosses, and propose the confirmed ones without a replayable reproduction |
 | `ticket-authoring` | Write tracker-independent tickets, criteria, and comments |
-| `ui` | Pick a web app's look by eye on a prototype, then build the screen to match it |
-| `variants` | Plan design variants on an axis grid so each one differs in encoding, content, type, density and margins |
 
 Each skill's `skill-dependencies.json` names its companions. Install them recursively alongside
 the selected skill. The Skills CLI installs only the skills you select; it does not resolve this
@@ -65,7 +56,7 @@ metadata automatically. Deployment tools can read the same metadata from install
 A companion maintained elsewhere, such as `security-audit` for `security-review`, installs from
 the upstream source that [external-dependencies.json](external-dependencies.json) names.
 
-For example, `clarify` uses `ui`, and `ui` uses `variants`.
+For example, `critique` uses `clarify`.
 
 ## Commands and integrations
 

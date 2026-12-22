@@ -104,8 +104,7 @@ A hand-off that fails stays handed off for the next run. Name it in the record a
 
 ## Prototype
 
-Write one prototype per proposal in the notes directory, named by its screen and change, as the
-`ui` skill builds one:
+Write one prototype per proposal in the notes directory, named by its screen and change:
 
 - Draw the screen on invented data: invented names, places, amounts and dates. Copy no value from
   a prompt, a capture or the repository's seed.
