@@ -1,10 +1,10 @@
 # Skills
 
-Agent skills for planning, plan review, reviews of a repository and tickets. Each directory
+Agent skills for planning, a review of a running system, and tickets. Each directory
 under `skills/` is an installable skill with its own resources.
 
 A change starts in `clarify`, which interviews for a plan and publishes it as an idea's artifact in an
-idea inbox that records artifacts, or as a pull request. `critique` reviews that plan in the same place before you confirm it.
+idea inbox that records artifacts, or as a pull request.
 
 ## Install
 
@@ -38,32 +38,20 @@ The installer fetches that revision; updating the revision is a separate decisio
 | Skill | Purpose |
 | --- | --- |
 | `clarify` | Interview for a plan and publish its draft and explicit confirmation |
-| `critique` | Review a plan and publish evidence-supported corrections |
-| `design-review` | Prototype a repository's screens from captures and public design pages, and propose a critique and a research change |
-| `engineering-review` | Measure a repository's gates, structure, package currency and open ideas, and propose the largest problems |
-| `judge` | Settle a disagreement over an approach with a blind pick by a fresh agent |
-| `map-review` | Challenge one slice of a map of claims against current public evidence, and propose each change with its sources |
 | `operations-review` | Read a running host's schedules, backups, capacity and app health read-only, and record a status of what broke |
-| `process-review` | Label the operator's prompts, find the rules they repeat and propose each one in the file every agent reads |
-| `product-review` | Read what a repository does and what its operator asks for, and propose briefs for the gaps |
-| `security-review` | Review one security area of a repository per run, judge each finding by the trust boundary it crosses, and propose the confirmed ones without a replayable reproduction |
 | `ticket-authoring` | Write tracker-independent tickets, criteria, and comments |
 
 Each skill's `skill-dependencies.json` names its companions. Install them recursively alongside
 the selected skill. The Skills CLI installs only the skills you select; it does not resolve this
 metadata automatically. Deployment tools can read the same metadata from installed skills.
 
-A companion maintained elsewhere, such as `security-audit` for `security-review`, installs from
-the upstream source that [external-dependencies.json](external-dependencies.json) names.
-
-For example, `critique` uses `clarify`.
+A companion maintained elsewhere installs from the upstream source that
+[external-dependencies.json](external-dependencies.json) names.
 
 ## Commands and integrations
 
 [external-dependencies.json](external-dependencies.json) names command sources and the skills
 that use them. Publication needs Git and authenticated [GitHub CLI](https://cli.github.com/).
-The `delegate` skill, which runs these skills with another model through `wf`, lives in
-[pepdevs/workflow](https://github.com/pepdevs/workflow).
 
 Skill helpers and the repository check use Node.js 22 or newer.
 Ticket publication uses the active tracker integration; browser verification uses an available

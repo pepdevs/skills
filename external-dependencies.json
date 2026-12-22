@@ -1,20 +1,11 @@
 {
-  "skills": {
-    "security-audit": {
-      "repository": "https://github.com/cloudflare/security-audit-skill",
-      "path": "skills/security-audit",
-      "when": "Required by security-review for its method; read in guidance mode."
-    }
-  },
+  "skills": {},
   "commands": {
     "git": {
       "source": "https://git-scm.com/",
       "usedBy": [
         "clarify",
-        "critique",
-        "engineering-review",
         "operations-review",
-        "product-review",
         "ticket-authoring"
       ]
     },
@@ -22,28 +13,14 @@
       "source": "https://cli.github.com/",
       "usedBy": [
         "clarify",
-        "critique",
-        "engineering-review",
-        "operations-review",
-        "product-review"
+        "operations-review"
       ]
     },
     "node": {
       "source": "https://nodejs.org/",
       "minimumVersion": "22",
       "usedBy": [
-        "clarify",
-        "design-review",
-        "engineering-review",
-        "product-review"
-      ]
-    },
-    "npm": {
-      "source": "https://www.npmjs.com/",
-      "usedBy": [
-        "design-review",
-        "engineering-review",
-        "product-review"
+        "clarify"
       ]
     },
     "ssh": {

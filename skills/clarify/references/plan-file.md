@@ -47,7 +47,7 @@ structure.
   Explain the effects of deferrals and any human decision boundaries.
 - **Open questions:** Keep unresolved decisions and assumptions visible while the plan remains
   drafted, as structured questions (below). Explain what each blocks. Move resolved answers into
-  principles or increments; retain critique links where useful. A plan with none says `None.`
+  principles or increments. A plan with none says `None.`
 
 ### Question format
 
