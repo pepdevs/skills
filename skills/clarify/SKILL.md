@@ -25,8 +25,8 @@ Read the understanding back and get explicit confirmation before treating it as 
 **With an idea inbox that records artifacts.** The inbox holds each idea, shows its artifact and records the
 user's Confirm of one version. Its README gives the exact syntax of its commands. When the request
 is an idea the inbox already holds, record the next version of its artifact; when it is new, file the
-idea first. Start the artifact from [the template](assets/idea-artifact.html), check it and record each
-version with the inbox, which hosts it, as [the idea artifact contract](references/idea-artifact.md) sets out. Draft without a branch, commit, plan file or PR. Report the artifact's address in the inbox and the
+idea first. Redesign a copy of the real app on invented data, write the content beside it, and record both
+with the inbox, which draws the page, as [the idea artifact contract](references/idea-artifact.md) sets out. Draft without a branch, commit, plan file or PR. Report the artifact's address in the inbox and the
 unresolved choices. A small change that one session finishes in one pull request needs no artifact:
 build it in the session.
 
@@ -56,7 +56,7 @@ is the only file the PR commits: the prototype lives at its page.
 
 On the plan PR path, write each open question in the plan file, so builders and the validator read
 one source. [The plan contract](references/plan-file.md) defines the format. On the idea artifact path,
-the `questions` section and the artifact's picks hold them.
+the content's `choices` and the artifact's picks hold them.
 
 - Give each question at least two options and mark exactly one `(recommended)`, so the user picks
   from concrete candidates and an agent can apply the pick.
