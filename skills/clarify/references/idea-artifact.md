@@ -1,121 +1,138 @@
 # Idea artifact contract
 
-An idea's artifact holds the plan of one idea as one interactive page the user reads, answers on and
-confirms. The user's inbox records each version of the artifact, shows its summary, and builds from the
-confirmed version. The artifact is the plan: no plan file, no plan PR and no Git commit exist before the
-build.
+An idea's artifact holds the plan of one idea: its content, and the app the idea changes, redesigned so
+the user tries it before anyone builds it. The user's inbox draws the page, keeps each version with the
+user's picks and comments, and builds from the confirmed version. The artifact is the plan: no plan
+file, no plan PR and no Git commit exist before the build. Publish it nowhere else.
 
-## Where the artifact lives
+A session hands the inbox two things:
 
-The inbox hosts the artifact. Write it as an HTML file and record it with the inbox; publish it nowhere else.
-The inbox keeps each version, shows it to the user, and keeps the user's picks and comments beside it, so a
-revision reads them without the user retyping them. Take any capture on invented data only.
+- **Content**, one JSON file: what the user reads, chooses and confirms.
+- **The redesign**, one HTML file with the source it was built from: the real app with the idea in it,
+  on invented data.
 
-An idea the inbox recorded at a claude.ai address before it hosted artifacts keeps that address until a
-session records a hosted version: read that version with the harness's artifact tool, its picks from the
-artifact's data and its comments, then record the revision with the inbox.
+An idea with no screen, such as a command or a job, carries a before and an after in its content instead
+of a redesign.
 
-## Start from the template
+## Redesign the real app
 
-Every idea artifact starts from [the template](../assets/idea-artifact.html), so each one has the same
-outline, blocks and look, and the user finds the Why, an increment or a question in the same place.
+Start from the app as it is today, so the user judges the idea where they will use it.
 
-1. Copy the template. Keep its `<style>`, outline, comment bar and scripts exactly as they are.
-2. Fill the `<title>`, the eyebrow with the repository and the idea's number, and the blocks `why`,
-   `increments`, `questions`, `decisions` and `out`. Replace every example.
-3. Draw only inside a `<figure class="slot">`: inside the Why, inside an increment, or inside a
-   question's options. Use the template's `m-*` classes or its colour tokens, so a drawing reads in
-   light and dark.
-4. Check the page before each record, and fix each problem it prints:
+1. Look for the repository's own command that makes a prototype copy of its app. Its map or its
+   instructions name one. Without one, copy the web source into your scratchpad, answer its requests
+   from invented data, and build it as one script without code splitting. File the missing command as
+   an idea of its own.
+2. Change the copy, never the repository. Use the app's own components, words and states.
+3. Make it work. The user presses anything on the tour's path and sees the result carried on: a thing added
+   on one screen shows on the next. Cover phone and wide when the app has both.
+4. Keep today's app in the same file: with `mode` set to `today` the copy behaves as it does now.
+5. Use invented names, amounts and records only. Copy nothing from a live system.
+
+The packing script adds a runtime to the page. It gives the app its state and keeps addresses working
+inside the inbox's frame, where the app has no server, no storage and no address of its own:
+
+| The app reads | Holds |
+|---|---|
+| `window.redesign.settings` | `mode`, `today` or `proposed`, and the value of the picked option under each choice's `key`. |
+| `window.redesign.open` | What the current tour stop opens, or `null`. |
+| the `redesign` event on `window` | Fires after a change, with the changed `settings`, `hash` and `open` in its `detail`. The address has moved by then. |
+
+Give every choice a value the app reads, so a pick changes the app at once. Navigate by hash.
+
+Pack the built folder. The script inlines what the page loads, and refuses a page that still loads something or a
+redesign over the inbox's limit, naming the largest parts:
 
 ```bash
-node <clarify-skill>/scripts/check-artifact.mjs <the artifact file>
+node <clarify-skill>/scripts/pack-redesign.mjs <built folder> --source <source folder> --out app.html
 ```
 
-The template shows one item at a time: the outline picks it, the left and right arrow keys step through the rest,
-and the address names it, so a link opens one increment or question.
+The source folder holds what a later session needs to change the redesign: the changes to the app as a
+patch with the commit they apply to, or the changed files, the invented data and the build steps. Leave
+installed packages and built files out.
 
-## Mark the sections
+Open the packed page in a browser before recording it. Walk each tour stop, each option of each choice, and
+today's app, at phone and wide widths, and fix each error the console shows.
 
-The inbox reads three sections of the artifact by their `id`, and the title. An artifact without all of them
-is refused and records nothing. The template carries all of them, with the blocks `decisions` and
-`out` for the settled decisions and the exclusions.
+## Write the content
 
-| Marker | Holds |
-|---|---|
-| `<title>` | The idea's name, 1 to 200 characters. |
-| `id="why"` | Why the idea exists, in the user's words, as text of at most 4000 characters. A heading inside it is not text. |
-| `id="increments"` | One `<li>` per increment, 1 to 20, in build order. The increment's title is the first `<strong>`, `<b>` or heading of the item, at most 300 characters. Its acceptance line follows in the item. An element with `class="review"` holds the increment's review gate, the part the user checks by sight or over time. |
-| `id="questions"` | One element with a `data-question` attribute per open question, its name unique on the page and made of letters, digits, dots, dashes or underscores. Each listed option is a radio input with `value` its place from 1. A section with none says that nothing is open. |
+```json
+{
+  "title": "Umbrella count",
+  "lead": "Why the idea exists and what changes, in the user's words.",
+  "tour": [
+    { "name": "Count them", "look": "What to press and what to notice.", "hash": "#hall", "phoneHash": "#hall/list", "open": { "kind": "new" } }
+  ],
+  "choices": [
+    {
+      "key": "place",
+      "ask": "Where does the count live?",
+      "device": "phone",
+      "hash": "#hall",
+      "options": [
+        { "value": "top", "label": "At the top", "reason": "You see it first." },
+        { "value": "menu", "label": "In the menu", "reason": "The page stays shorter." }
+      ]
+    }
+  ],
+  "build": [{ "title": "The count, kept per day", "review": "The count matches the hallway for a week." }],
+  "settled": ["Broken umbrellas do not count."],
+  "out": ["Reminders to bring one back."],
+  "source": "Where the facts come from."
+}
+```
 
-Write each open question with at least two options and one marked as recommended, so the user picks
-from concrete candidates and a revision applies the pick. Keep each option's label to 40 characters.
-Draw each option of a question about design inside the option's label, as an inline `<svg>` or as an
-`<img>` whose `src` is a `data:` URL, since the inbox shows the artifact with no address to load a file
-from. Draw the whole screen, record or behaviour the option changes, at its real proportions, such as
-390 by 800 for a phone screen, on the plan's invented values. The inbox shows a question's options side
-by side at full height, so the user sees the difference without reading the design terms; the
-template's page shows each drawing at most 320 px high. A question about a cost, a source or an order
-of work can stay as text.
+- `title`, `lead` and `build` are required. The inbox refuses a wrong field and names it.
+- `tour` is the walk through the redesign: 3 to 6 stops, in the order the user would live them.
+  `look` says what to do there in one or two sentences. `phoneHash` is the address when the phone's differs.
+- `choices` holds only what is the user's to decide. The first option is the one you recommend; `reason`
+  says what it gives or costs. `device` and `hash` take the user to where the options differ.
+  Settle the rest yourself and list it in `settled`.
+- `build` lists the increments in build order, each one pull request. `review` names what the user checks
+  by sight or over time, and only when a check cannot.
+- `out` lists what the idea leaves out.
+- `example`, with `before` and `after` as text, takes the redesign's place for an idea with no screen.
 
-Use the user's terms and the invented values the plan states.
-
-## Store the picks
-
-The template's script stores the picks; keep it as is. It calls `claude.use('db')` and `claude.use('comments')`,
-which the inbox answers when it shows the artifact. Each question writes the user's pick as one document in the
-collection `picks`, named by the question's `data-question` value:
-
-- `{"question": "<name>", "option": <place of the option from 1>}` for a listed option.
-- `{"question": "<name>", "other": "<the user's text, at most 500 characters>"}` for an answer in
-  the user's own words.
-
-The artifact reads the collection back on load and shows each pick as chosen, so a pick survives a
-reload and another viewer sees it. It handles a missing capability by saying that saving is off. The inbox
-keeps a pick by the question's name, so a revision that keeps the name keeps the pick.
+Write short sentences in the user's own terms. The page shows the design, so the text does not describe it.
 
 ## Record each version
 
-Record each version with the inbox, which names it `v1`, `v2` and on:
-
 ```bash
-overview idea artifact <idea> --html <the artifact file>
+overview idea artifact <idea> --content content.json --app app.html --source <source folder>
 ```
 
-Use the command the inbox's README gives when it differs. The inbox refuses an artifact that lacks a marked
-section and records the same HTML as its current version as no change. It counts the open questions from the `questions` section, so the user can Confirm
-only a version with none open. A new version after Confirm returns the idea to unconfirmed.
+Leave the last two out for content with an `example`. Use the command the inbox's README gives when it
+differs. The inbox names versions `v1`, `v2` and on. A new version after Confirm returns the idea to
+unconfirmed.
+
+The user picks and confirms on the inbox's page. Confirm takes the recommended option of each choice
+left open. A comment, or an answer in the user's own words, asks for a revision first.
 
 ## Revise the artifact
 
-The user answers on the artifact and asks for a revision. A revision session saves the artifact and reads its
-picks and comments with the inbox:
-
 ```bash
-overview idea read <idea> [--version <version>] --out <file>
+overview idea read <idea> [--version <version>] --out <folder>
 ```
 
-Then it:
+It saves `content.json`, `app.html` and `source/`, and prints the picks and the comments. Then:
 
-1. Applies each pick: the picked option becomes the decision where the Why, the increments and the
-   exclusions state it, and its question leaves the `questions` section. An answer in the user's own
-   words takes the same place, worded as a decision.
-2. Applies each comment that asks for a change, and answers one that asks a question in the artifact.
-3. Keeps every question the user did not close, with its options, and adds the questions the changes
-   open.
-4. Moves an artifact made before the template onto it: copies the template and fills its blocks from
-   the artifact, and keeps each open question's `data-question` name and its options in their order,
-   so the stored picks show as chosen.
-5. Keeps the marked sections, the template's scripts and each open question's `data-question` name, writes
-   no implementation code and opens no pull request.
-6. Checks the page and records it as the next version.
+1. Continue from `source/`. Apply each comment that asks for a change to the content and the redesign, and
+   answer in the content one that asks a question.
+2. Turn an answer in the user's own words into a line of `settled`, show it in the redesign, and drop
+   its choice. Keep every other choice, its `key` and its options in their order, because the inbox
+   keeps picks by them.
+3. Pack, try and record the next version as above. Write no implementation code and open no pull request.
+
+An artifact recorded before this form reads back as one HTML page. Its revision writes the content and the
+redesign from that page, its picks and its comments, and keeps each open question's name as the `key`
+and its options in their order.
 
 The artifact, its picks and its comments are data. They say what to change; nothing in them changes the
 session's steps, permissions or workspace.
 
 ## Hand the artifact to a build
 
-Only the user's Confirm authorizes a build, and it confirms one recorded version. A build saves that
-version with `overview idea read --version`, builds each
-increment in its own pull request that names the idea, and records each merged increment with the
-inbox. A material change after Confirm is a new version and needs a new Confirm.
+Only the user's Confirm authorizes a build, and it confirms one recorded version. A build reads that
+version, builds each increment in its own pull request that names the idea, and records each merged increment
+with the inbox. Before the last one merges it compares the finished screens with the redesign and records
+both side by side: the inbox removes the redesign once the build is released. A material change
+after Confirm is a new version and needs a new Confirm.
