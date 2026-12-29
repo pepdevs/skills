@@ -1,7 +1,8 @@
 # Finding rare sources
 
 Condensed from Gwern Branwen's [Internet Search Tips](https://gwern.net/search), with additions. Read
-that page when these run out: it has worked cases.
+that page when these run out: it has worked cases. The section on the personal web draws on Benjamin
+Hollon's [The Secret Web](https://blog.clew.se/posts/secret-web/).
 
 ## Learn the words
 
@@ -42,6 +43,23 @@ that page when these run out: it has worked cases.
 | Law and business | Court dockets such as RECAP, regulatory filings, patents and their cited art |
 | Practice | Mailing lists, issue trackers, standards drafts, old forums, conference slides, personal sites |
 | Data | Statistics offices, dataset repositories, appendices and supplements |
+
+## Search the personal web
+
+Large search engines rank popular pages first, so the page one expert wrote on their own site often
+stays hidden. Look for it here:
+
+- **Engines with their own index.** [Marginalia](https://marginalia-search.com/),
+  [Clew](https://clew.se/), [Mojeek](https://www.mojeek.com/), [Wiby](https://wiby.me/) for old
+  sites, and [Search My Site](https://searchmysite.net/) for sites people submitted. Many other
+  engines resell a large index; the [Search Engine Map](https://www.searchenginemap.com/) shows
+  which. Use short keyword queries. Small engines close, so move on when one does not answer.
+- **Links between people.** From one good personal site, follow its blogroll, its links page, its
+  webring and the sites it cites. A person who knows the subject has already filtered it.
+- **Link collections.** Directories such as [blogroll.org](https://blogroll.org/) and link blogs
+  hold hand-picked pages that no query would surface. Open one at random as a seed.
+
+A personal page is a lead until you check it: look for who wrote it, when, and what it rests on.
 
 ## Recover what is gone
 
