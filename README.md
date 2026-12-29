@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills for planning, a review of a running system, and tickets. Each directory
+Agent skills for planning, research, a review of a running system, and tickets. Each directory
 under `skills/` is an installable skill with its own resources.
 
 A change starts in `clarify`, which interviews for a plan and publishes it as an idea's artifact in an
@@ -39,6 +39,7 @@ The installer fetches that revision; updating the revision is a separate decisio
 | --- | --- |
 | `clarify` | Interview for a plan and publish its draft and explicit confirmation |
 | `operations-review` | Read a running host's schedules, backups, capacity and app health read-only, and record a status of what broke |
+| `research-swarm` | Research a question with parallel agents that each start from a different rare source |
 | `ticket-authoring` | Write tracker-independent tickets, criteria, and comments |
 
 Each skill's `skill-dependencies.json` names its companions. Install them recursively alongside

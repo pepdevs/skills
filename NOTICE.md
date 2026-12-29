@@ -9,5 +9,8 @@ export; they do not claim that an adaptation matches an upstream file byte for b
 | --- | --- | --- |
 | `ticket-authoring/references/slicing.md` | Matt Pocock's [to-tickets](https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/to-tickets/SKILL.md), `49dd158d1076134a641b33efb035946536778336` | [MIT, Matt Pocock 2026](skills/ticket-authoring/licenses/matt-pocock-MIT.txt) |
 
+The source-finding guide in `research-swarm` condenses Gwern Branwen's
+[Internet Search Tips](https://gwern.net/search), in its own words.
+
 Third-party skills maintained by other authors are installed from their own sources.
 `external-dependencies.json` identifies them.
