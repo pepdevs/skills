@@ -13,5 +13,8 @@ The source-finding guide in `research-swarm` condenses Gwern Branwen's
 [Internet Search Tips](https://gwern.net/search) and draws on Benjamin Hollon's
 [The Secret Web](https://blog.clew.se/posts/secret-web/), in its own words.
 
+The checks in `unslop-ui` summarize the video series "How to unslop your UI", parts 1 to 4, by
+Gokhan ([@gkurttech](https://x.com/gkurttech)). The skill credits the series and copies no footage.
+
 Third-party skills maintained by other authors are installed from their own sources.
 `external-dependencies.json` identifies them.
