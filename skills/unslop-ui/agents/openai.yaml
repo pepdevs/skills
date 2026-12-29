@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unslop UI"
+  short_description: "Remove the patterns that make an interface look AI generated"
+  default_prompt: "Use $unslop-ui to clean up this screen so it looks designed for its job."
