@@ -1,7 +1,7 @@
 # Skills
 
-Agent skills for planning, a review of a running system, tickets, and interface cleanup. Each
-directory under `skills/` is an installable skill with its own resources.
+Agent skills for planning, a review of a running system, tickets, and interface design and
+cleanup. Each directory under `skills/` is an installable skill with its own resources.
 
 A change starts in `clarify`, which interviews for a plan and publishes it as an idea's artifact in an
 idea inbox that records artifacts, or as a pull request.
@@ -38,6 +38,7 @@ The installer fetches that revision; updating the revision is a separate decisio
 | Skill | Purpose |
 | --- | --- |
 | `clarify` | Interview for a plan and publish its draft and explicit confirmation |
+| `design-principles` | Arrange a screen by choice overload, proximity, the Von Restorff effect and Fitts's law |
 | `operations-review` | Read a running host's schedules, backups, capacity and app health read-only, and record a status of what broke |
 | `ticket-authoring` | Write tracker-independent tickets, criteria, and comments |
 | `unslop-ui` | Find and remove the patterns that make an interface look AI generated |
