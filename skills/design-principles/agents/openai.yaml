@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Principles"
+  short_description: "Arrange a screen around how people decide, see and point"
+  default_prompt: "Use $design-principles to arrange this screen so it is easy to decide and act on."
